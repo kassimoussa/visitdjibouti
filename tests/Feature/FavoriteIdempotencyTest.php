@@ -159,6 +159,36 @@ class FavoriteIdempotencyTest extends TestCase
         $this->assertSame(2, $second->json('data.favorites_count'));
     }
 
+    public function test_identical_request_inserted_concurrently_is_reported_as_already_favorited(): void
+    {
+        $poi = $this->makeItem('pois');
+        $raced = false;
+
+        // Simule une requête identique qui insère le favori entre le contrôle
+        // d'existence et l'INSERT (contrainte unique `unique_user_favorite`).
+        UserFavorite::creating(function (UserFavorite $favorite) use (&$raced) {
+            if (! $raced) {
+                $raced = true;
+                DB::table('user_favorites')->insert([
+                    'app_user_id' => $favorite->app_user_id,
+                    'favoritable_id' => $favorite->favoritable_id,
+                    'favoritable_type' => $favorite->favoritable_type,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        });
+
+        $this->actingAs($this->user, 'sanctum')->postJson($this->url('pois', $poi))
+            ->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.is_favorited', true)
+            ->assertJsonPath('data.action', 'already_favorited');
+
+        $this->assertTrue($raced);
+        $this->assertSame(1, $this->favoriteRows($poi));
+    }
+
     private function url(string $type, Model $item): string
     {
         return "/api/favorites/{$type}/{$item->getKey()}";

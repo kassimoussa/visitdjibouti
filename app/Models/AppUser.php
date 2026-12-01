@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Arr;
@@ -332,11 +333,17 @@ class AppUser extends Authenticatable
             return false; // Already favorited
         }
 
-        UserFavorite::create([
-            'app_user_id' => $this->id,
-            'favoritable_id' => $model->id,
-            'favoritable_type' => get_class($model),
-        ]);
+        try {
+            UserFavorite::create([
+                'app_user_id' => $this->id,
+                'favoritable_id' => $model->id,
+                'favoritable_type' => get_class($model),
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            // Requête identique traitée en parallèle (contrainte `unique_user_favorite`) :
+            // le favori existe déjà, on reste idempotent.
+            return false;
+        }
 
         return true;
     }
