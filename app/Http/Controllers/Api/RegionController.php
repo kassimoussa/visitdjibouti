@@ -88,6 +88,8 @@ class RegionController extends Controller
                     'featured_image' => $poi->featuredImage ? [
                         'id' => $poi->featuredImage->id,
                         'url' => $poi->featuredImage->getImageUrl(),
+                        'thumbnail_url' => $poi->featuredImage->thumbnail_url,
+                        'medium_url' => $poi->featuredImage->medium_url,
                     ] : null,
                     'categories' => $poi->categories->map(function ($category) use ($locale) {
                         $catTranslation = $category->translations->firstWhere('locale', $locale)
@@ -129,6 +131,8 @@ class RegionController extends Controller
                     'featured_image' => $event->featuredImage ? [
                         'id' => $event->featuredImage->id,
                         'url' => $event->featuredImage->getImageUrl(),
+                        'thumbnail_url' => $event->featuredImage->thumbnail_url,
+                        'medium_url' => $event->featuredImage->medium_url,
                     ] : null,
                     'categories' => $event->categories->map(function ($category) use ($locale) {
                         $catTranslation = $category->translations->firstWhere('locale', $locale)
@@ -170,6 +174,8 @@ class RegionController extends Controller
                     'featured_image' => $activity->featuredImage ? [
                         'id' => $activity->featuredImage->id,
                         'url' => asset($activity->featuredImage->path),
+                        'thumbnail_url' => $activity->featuredImage->thumbnail_url,
+                        'medium_url' => $activity->featuredImage->medium_url,
                     ] : null,
                     'tour_operator' => $activity->tourOperator ? [
                         'id' => $activity->tourOperator->id,

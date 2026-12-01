@@ -110,6 +110,7 @@ class AppSettingController extends Controller
                 if ($setting->media) {
                     $translatedContent['media_url'] = $setting->media->url;
                     $translatedContent['thumbnail_url'] = $setting->media->thumbnail_url;
+                    $translatedContent['medium_url'] = $setting->media->medium_url;
                 }
 
                 $result[$setting->key] = $translatedContent;
@@ -164,6 +165,7 @@ class AppSettingController extends Controller
             if ($setting->media) {
                 $translatedContent['media_url'] = $setting->media->url;
                 $translatedContent['thumbnail_url'] = $setting->media->thumbnail_url;
+                $translatedContent['medium_url'] = $setting->media->medium_url;
             }
 
             // Add metadata

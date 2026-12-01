@@ -533,6 +533,8 @@ class TourController extends Controller
             'featured_image' => $tour->featuredImage ? [
                 'id' => $tour->featuredImage->id,
                 'url' => $tour->featuredImage->getImageUrl(),
+                'thumbnail_url' => $tour->featuredImage->thumbnail_url,
+                'medium_url' => $tour->featuredImage->medium_url,
                 'alt' => $tour->featuredImage->translation($locale)->alt_text ?? '',
             ] : null,
             'created_at' => $tour->created_at->toISOString(),
@@ -570,6 +572,8 @@ class TourController extends Controller
                 return [
                     'id' => $media->id,
                     'url' => $media->getImageUrl(),
+                    'thumbnail_url' => $media->thumbnail_url,
+                    'medium_url' => $media->medium_url,
                     'alt' => $media->translation($locale)->alt_text ?? '',
                     'order' => $media->pivot->order ?? 0,
                 ];

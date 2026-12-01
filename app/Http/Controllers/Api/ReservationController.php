@@ -454,6 +454,8 @@ class ReservationController extends Controller
                 'website' => $reservable->website,
                 'featured_image' => $reservable->featuredImage ? [
                     'url' => $reservable->featuredImage->getImageUrl(),
+                    'thumbnail_url' => $reservable->featuredImage->thumbnail_url,
+                    'medium_url' => $reservable->featuredImage->medium_url,
                     'alt' => $reservable->featuredImage->translation($locale)->alt_text ?? '',
                 ] : null,
             ];
@@ -474,6 +476,8 @@ class ReservationController extends Controller
                 'remaining_spots' => $reservable->getRemainingSpots(),
                 'featured_image' => $reservable->featuredImage ? [
                     'url' => $reservable->featuredImage->getImageUrl(),
+                    'thumbnail_url' => $reservable->featuredImage->thumbnail_url,
+                    'medium_url' => $reservable->featuredImage->medium_url,
                     'alt' => $reservable->featuredImage->translation($locale)->alt_text ?? '',
                 ] : null,
             ];

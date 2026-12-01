@@ -48,12 +48,15 @@ class MediaLibraryModal extends Component
         $media = Media::create([
             'filename' => basename($path),
             'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getClientMimeType(),
+            'mime_type' => $file->getMimeType() ?: $file->getClientMimeType(), // détecté côté serveur (le type client vaut application/octet-stream avec Livewire)
             'size' => $file->getSize(),
             'path' => 'storage/'.$path,
-            'thumbnail_path' => 'storage/'.$path, // You may generate thumbnail here
+            'thumbnail_path' => null, // Renseigné par generateVariants() ; l'API retombe sur l'original sinon
             'type' => str_contains($file->getClientMimeType(), 'video') ? 'video' : 'image',
         ]);
+
+        // Miniature (~400 px) + version moyenne (~1 200 px) ; sans effet sur l'upload en cas d'échec
+        $media->generateVariants();
 
         // Création traduction FR par défaut
         MediaTranslation::create([

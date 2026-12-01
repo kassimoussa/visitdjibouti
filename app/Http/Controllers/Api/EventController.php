@@ -458,6 +458,8 @@ class EventController extends Controller
             'featured_image' => $event->featuredImage ? [
                 'id' => $event->featuredImage->id,
                 'url' => $event->featuredImage->getImageUrl(),
+                'thumbnail_url' => $event->featuredImage->thumbnail_url,
+                'medium_url' => $event->featuredImage->medium_url,
                 'alt' => $event->featuredImage->translation($locale)->alt_text ?? '',
             ] : null,
             'categories' => $event->categories->map(function ($category) use ($locale) {
@@ -499,6 +501,8 @@ class EventController extends Controller
                 return [
                     'id' => $media->id,
                     'url' => $media->getImageUrl(),
+                    'thumbnail_url' => $media->thumbnail_url,
+                    'medium_url' => $media->medium_url,
                     'alt' => $media->translation($locale)->alt_text ?? '',
                     'order' => $media->pivot->order ?? 0,
                 ];

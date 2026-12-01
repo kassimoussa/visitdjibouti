@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MediaVariantGenerator;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,6 +18,7 @@ class Media extends Model
         'size',
         'path',
         'thumbnail_path',
+        'medium_path',
         'type',
         'dimensions',
         'is_optimized',
@@ -91,59 +93,86 @@ class Media extends Model
     }
 
     /**
-     * Obtenir l'URL complète du média
+     * Supprimer aussi les fichiers de variantes (miniature / version moyenne) avec le média.
      */
-    public function getUrlAttribute()
+    protected static function booted(): void
     {
-        if (! $this->path) {
+        static::deleting(function (Media $media) {
+            app(MediaVariantGenerator::class)->deleteVariants($media);
+        });
+    }
+
+    /**
+     * Chemin d'un fichier sur le disque `public`, à partir d'une valeur de colonne
+     * (`storage/media/images/x.jpg`, `media/x.jpg`, `x.jpg`). Null pour une URL absolue.
+     */
+    public static function storageRelativePath(?string $path): ?string
+    {
+        if (empty($path) || str_starts_with($path, 'http')) {
+            return null;
+        }
+
+        if (str_starts_with($path, 'storage/')) {
+            return substr($path, strlen('storage/'));
+        }
+
+        if (str_starts_with($path, 'media/')) {
+            return $path;
+        }
+
+        return 'media/'.ltrim($path, '/');
+    }
+
+    /**
+     * URL publique d'une valeur de colonne de chemin (null si vide).
+     */
+    protected static function publicUrlFor(?string $path): ?string
+    {
+        if (empty($path)) {
             return null;
         }
 
         // Si le path commence par http, c'est déjà une URL complète
-        if (str_starts_with($this->path, 'http')) {
-            return $this->path;
+        if (str_starts_with($path, 'http')) {
+            return $path;
         }
 
-        // Si le path commence déjà par storage/, utiliser asset directement
-        if (str_starts_with($this->path, 'storage/')) {
-            return asset($this->path);
-        }
-
-        // Si le path commence par media/, ajouter storage/
-        if (str_starts_with($this->path, 'media/')) {
-            return asset('storage/'.$this->path);
-        }
-
-        // Pour tous les autres cas, construire le chemin complet
-        return asset('storage/media/'.ltrim($this->path, '/'));
+        return asset('storage/'.self::storageRelativePath($path));
     }
 
     /**
-     * Obtenir l'URL de la vignette
+     * Obtenir l'URL complète du média (image originale, inchangée).
+     */
+    public function getUrlAttribute()
+    {
+        return self::publicUrlFor($this->path);
+    }
+
+    /**
+     * Obtenir l'URL de la miniature (~400 px). Retombe sur l'original tant qu'elle n'existe pas :
+     * jamais null (sauf si le média n'a pas de fichier), jamais d'URL cassée.
      */
     public function getThumbnailUrlAttribute()
     {
-        if (! $this->thumbnail_path) {
-            return $this->url; // Retour à l'image principale si pas de vignette
-        }
+        return self::publicUrlFor($this->thumbnail_path) ?? $this->url;
+    }
 
-        // Si le path commence par http, c'est déjà une URL complète
-        if (str_starts_with($this->thumbnail_path, 'http')) {
-            return $this->thumbnail_path;
-        }
+    /**
+     * Obtenir l'URL de la version moyenne (~1 200 px). Retombe sur l'original tant qu'elle n'existe pas.
+     */
+    public function getMediumUrlAttribute()
+    {
+        return self::publicUrlFor($this->medium_path) ?? $this->url;
+    }
 
-        // Si le path commence déjà par storage/, utiliser asset directement
-        if (str_starts_with($this->thumbnail_path, 'storage/')) {
-            return asset($this->thumbnail_path);
-        }
-
-        // Si le path commence par media/, ajouter storage/
-        if (str_starts_with($this->thumbnail_path, 'media/')) {
-            return asset('storage/'.$this->thumbnail_path);
-        }
-
-        // Pour tous les autres cas, construire le chemin complet
-        return asset('storage/media/'.ltrim($this->thumbnail_path, '/'));
+    /**
+     * Générer la miniature et la version moyenne (sans jamais lever d'exception).
+     *
+     * @return array{status: string, needs: list<string>, message?: string}
+     */
+    public function generateVariants(bool $force = false): array
+    {
+        return app(MediaVariantGenerator::class)->generate($this, $force);
     }
 
     /**

@@ -249,6 +249,7 @@ class TourOperatorController extends Controller
             'logo' => $tourOperator->logo ? [
                 'url' => $tourOperator->logo->url,
                 'thumbnail_url' => $tourOperator->logo->thumbnail_url,
+                'medium_url' => $tourOperator->logo->medium_url,
                 'alt_text' => $tourOperator->logo->alt_text,
             ] : null,
         ];
@@ -260,6 +261,7 @@ class TourOperatorController extends Controller
                         'id' => $media->id,
                         'url' => $media->url,
                         'thumbnail_url' => $media->thumbnail_url,
+                        'medium_url' => $media->medium_url,
                         'title' => $media->title,
                         'alt_text' => $media->alt_text,
                         'order' => $media->pivot->order,
@@ -276,6 +278,7 @@ class TourOperatorController extends Controller
                         'featured_image' => $poi->featuredImage ? [
                             'url' => $poi->featuredImage->url,
                             'thumbnail_url' => $poi->featuredImage->thumbnail_url,
+                            'medium_url' => $poi->featuredImage->medium_url,
                             'alt_text' => $poi->featuredImage->alt_text,
                         ] : null,
                         'pivot' => [
@@ -313,6 +316,7 @@ class TourOperatorController extends Controller
                         'featured_image' => $tour->featuredImage ? [
                             'url' => $tour->featuredImage->url,
                             'thumbnail_url' => $tour->featuredImage->thumbnail_url,
+                            'medium_url' => $tour->featuredImage->medium_url,
                             'alt_text' => $tour->featuredImage->alt_text,
                         ] : null,
                         'available_spots' => $tour->available_spots,

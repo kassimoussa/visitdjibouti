@@ -357,6 +357,7 @@ class ContentController extends Controller
                 'id' => $poi->featuredImage->id,
                 'url' => $poi->featuredImage->url,
                 'thumbnail_url' => $poi->featuredImage->thumbnail_url,
+                'medium_url' => $poi->featuredImage->medium_url,
             ] : null,
             'categories' => $poi->categories->map(function ($category) use ($locale) {
                 $catTranslation = $category->translation($locale);
@@ -398,6 +399,7 @@ class ContentController extends Controller
                 'id' => $event->featuredImage->id,
                 'url' => $event->featuredImage->url,
                 'thumbnail_url' => $event->featuredImage->thumbnail_url,
+                'medium_url' => $event->featuredImage->medium_url,
             ] : null,
             'categories' => $event->categories->map(function ($category) use ($locale) {
                 $catTranslation = $category->translation($locale);
@@ -439,6 +441,7 @@ class ContentController extends Controller
                 'id' => $tour->featuredImage->id,
                 'url' => $tour->featuredImage->url,
                 'thumbnail_url' => $tour->featuredImage->thumbnail_url,
+                'medium_url' => $tour->featuredImage->medium_url,
             ] : null,
             'tour_operator' => $tour->tourOperator ? [
                 'id' => $tour->tourOperator->id,
@@ -477,6 +480,7 @@ class ContentController extends Controller
                 'id' => $activity->featuredImage->id,
                 'url' => $activity->featuredImage->url,
                 'thumbnail_url' => $activity->featuredImage->thumbnail_url,
+                'medium_url' => $activity->featuredImage->medium_url,
             ] : null,
             'tour_operator' => $activity->tourOperator ? [
                 'id' => $activity->tourOperator->id,

@@ -433,13 +433,15 @@ class ActivityController extends Controller
             'featured_image' => $activity->featuredImage ? [
                 'id' => $activity->featuredImage->id,
                 'url' => asset($activity->featuredImage->path),
-                'thumbnail_url' => asset($activity->featuredImage->thumbnail_path ?? $activity->featuredImage->path),
+                'thumbnail_url' => $activity->featuredImage->thumbnail_url,
+                'medium_url' => $activity->featuredImage->medium_url,
             ] : null,
             'gallery' => $activity->media->map(function ($media) {
                 return [
                     'id' => $media->id,
                     'url' => asset($media->path),
-                    'thumbnail_url' => asset($media->thumbnail_path ?? $media->path),
+                    'thumbnail_url' => $media->thumbnail_url,
+                    'medium_url' => $media->medium_url,
                 ];
             }),
             'tour_operator' => [
@@ -490,7 +492,8 @@ class ActivityController extends Controller
                 'currency' => $activity->currency,
                 'featured_image' => $activity->featuredImage ? [
                     'url' => asset($activity->featuredImage->path),
-                    'thumbnail_url' => asset($activity->featuredImage->thumbnail_path ?? $activity->featuredImage->path),
+                    'thumbnail_url' => $activity->featuredImage->thumbnail_url,
+                    'medium_url' => $activity->featuredImage->medium_url,
                 ] : null,
                 'tour_operator' => [
                     'name' => $activity->tourOperator->name,

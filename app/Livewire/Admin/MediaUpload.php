@@ -40,7 +40,7 @@ class MediaUpload extends Component
             $path = $this->file->storeAs("media/{$type}", $fileName, 'public');
 
             // Créer l'enregistrement dans la base de données
-            Media::create([
+            $media = Media::create([
                 'filename' => $fileName,
                 'original_name' => $originalName,
                 'mime_type' => $this->file->getMimeType(),
@@ -52,6 +52,9 @@ class MediaUpload extends Component
                 'alt_text' => '',
                 'description' => '',
             ]);
+
+            // Miniature (~400 px) + version moyenne (~1 200 px) ; sans effet sur l'upload en cas d'échec
+            $media->generateVariants();
 
             $this->reset('file');
             $this->successMessage = 'Fichier téléversé avec succès!';

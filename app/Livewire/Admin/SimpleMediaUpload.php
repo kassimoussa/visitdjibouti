@@ -26,7 +26,7 @@ class SimpleMediaUpload extends Component
             $fileName = $this->file->getClientOriginalName();
             $path = $this->file->storeAs('public/media/uploads', $fileName);
 
-            Media::create([
+            $media = Media::create([
                 'filename' => $fileName,
                 'original_name' => $fileName,
                 'mime_type' => $this->file->getMimeType(),
@@ -38,6 +38,9 @@ class SimpleMediaUpload extends Component
                 'alt_text' => '',
                 'description' => '',
             ]);
+
+            // Miniature (~400 px) + version moyenne (~1 200 px) ; sans effet sur l'upload en cas d'échec
+            $media->generateVariants();
 
             $this->reset('file');
             $this->successMessage = 'Fichier téléversé avec succès!';

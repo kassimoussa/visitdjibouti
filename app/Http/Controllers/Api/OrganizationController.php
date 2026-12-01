@@ -59,6 +59,8 @@ class OrganizationController extends Controller
             'logo' => $organization->logo ? [
                 'id' => $organization->logo->id,
                 'url' => $organization->logo->getImageUrl(),
+                'thumbnail_url' => $organization->logo->thumbnail_url,
+                'medium_url' => $organization->logo->medium_url,
                 'alt' => $organization->logo->translation($locale)->alt_text ?? 'Logo',
             ] : null,
             'created_at' => $organization->created_at->toISOString(),

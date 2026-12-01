@@ -190,6 +190,9 @@ class MediaManager extends Component
                         'type' => $type,
                     ]);
 
+                    // Miniature (~400 px) + version moyenne (~1 200 px) ; sans effet sur l'upload en cas d'échec
+                    $media->generateVariants();
+
                     // Sauvegarder les traductions
                     foreach ($this->translations as $locale => $data) {
                         // Pour le premier fichier utiliser les traductions saisies

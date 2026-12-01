@@ -111,6 +111,7 @@ class AppSetting extends Model
             if ($setting->media) {
                 $translatedContent['media_url'] = $setting->media->url;
                 $translatedContent['thumbnail_url'] = $setting->media->thumbnail_url;
+                $translatedContent['medium_url'] = $setting->media->medium_url;
             }
 
             $result[$setting->type][$setting->key] = $translatedContent;
@@ -135,6 +136,7 @@ class AppSetting extends Model
             if ($setting->media) {
                 $translatedContent['media_url'] = $setting->media->url;
                 $translatedContent['thumbnail_url'] = $setting->media->thumbnail_url;
+                $translatedContent['medium_url'] = $setting->media->medium_url;
             }
 
             $result[$setting->key] = $translatedContent;

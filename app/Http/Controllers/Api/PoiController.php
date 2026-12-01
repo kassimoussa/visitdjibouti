@@ -398,6 +398,8 @@ class PoiController extends Controller
             'featured_image' => $poi->featuredImage ? [
                 'id' => $poi->featuredImage->id,
                 'url' => $poi->featuredImage->getImageUrl(),
+                'thumbnail_url' => $poi->featuredImage->thumbnail_url,
+                'medium_url' => $poi->featuredImage->medium_url,
                 'alt' => $poi->featuredImage->translation($locale)->alt_text ?? '',
             ] : null,
             'categories' => $poi->categories->map(function ($category) use ($locale) {
@@ -439,6 +441,8 @@ class PoiController extends Controller
                 return [
                     'id' => $media->id,
                     'url' => $media->getImageUrl(),
+                    'thumbnail_url' => $media->thumbnail_url,
+                    'medium_url' => $media->medium_url,
                     'alt' => $media->translation($locale)->alt_text ?? '',
                     'order' => $media->pivot->order ?? 0,
                 ];
@@ -599,6 +603,8 @@ class PoiController extends Controller
                 'logo' => $tourOperator->logo ? [
                     'id' => $tourOperator->logo->id,
                     'url' => $tourOperator->logo->getImageUrl(),
+                    'thumbnail_url' => $tourOperator->logo->thumbnail_url,
+                    'medium_url' => $tourOperator->logo->medium_url,
                     'alt' => $tourOperator->logo->translation($locale)->alt_text ?? '',
                 ] : null,
                 'created_at' => $tourOperator->created_at->toISOString(),
@@ -646,6 +652,8 @@ class PoiController extends Controller
             'logo' => $operator->logo ? [
                 'id' => $operator->logo->id,
                 'url' => $operator->logo->getImageUrl(),
+                'thumbnail_url' => $operator->logo->thumbnail_url,
+                'medium_url' => $operator->logo->medium_url,
                 'alt' => $operator->logo->translation($locale)->alt_text ?? '',
             ] : null,
         ];

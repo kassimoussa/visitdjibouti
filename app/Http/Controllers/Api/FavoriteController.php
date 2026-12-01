@@ -60,7 +60,8 @@ class FavoriteController extends Controller
                 'featured_image' => $item->featuredImage ? [
                     'id' => $item->featuredImage->id,
                     'url' => asset($item->featuredImage->path),
-                    'thumbnail_url' => asset($item->featuredImage->thumbnail_path ?? $item->featuredImage->path),
+                    'thumbnail_url' => $item->featuredImage->thumbnail_url,
+                    'medium_url' => $item->featuredImage->medium_url,
                     'alt_text' => $item->featuredImage->getTranslation($locale)->alt_text ?? '',
                 ] : null,
                 'categories' => method_exists($item, 'categories') ? $item->categories->map(function ($category) use ($locale) {
@@ -168,7 +169,8 @@ class FavoriteController extends Controller
                 'featured_image' => $poi->featuredImage ? [
                     'id' => $poi->featuredImage->id,
                     'url' => asset($poi->featuredImage->path),
-                    'thumbnail_url' => asset($poi->featuredImage->thumbnail_path ?? $poi->featuredImage->path),
+                    'thumbnail_url' => $poi->featuredImage->thumbnail_url,
+                    'medium_url' => $poi->featuredImage->medium_url,
                 ] : null,
                 'categories' => $poi->categories->map(function ($category) use ($locale) {
                     return [
