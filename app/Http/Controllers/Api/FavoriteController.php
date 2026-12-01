@@ -214,17 +214,19 @@ class FavoriteController extends Controller
             ], 404);
         }
 
-        $result = $user->toggleFavorite($poi);
+        // Ajout idempotent : un POST répété ne retire jamais le favori (le retrait passe par DELETE).
+        $added = $user->addToFavorites($poi);
 
         return response()->json([
             'success' => true,
-            'message' => $result['action'] === 'added'
+            'message' => $added
                 ? 'Point d\'intérêt ajouté aux favoris'
-                : 'Point d\'intérêt retiré des favoris',
+                : 'Ce point d\'intérêt est déjà dans vos favoris',
             'data' => [
-                'is_favorited' => $result['is_favorited'],
-                'action' => $result['action'],
-                'favorites_count' => $poi->favorites_count + ($result['action'] === 'added' ? 1 : -1),
+                'is_favorited' => true,
+                'action' => $added ? 'added' : 'already_favorited',
+                // Compte réel après l'ajout : +1 si ajouté, inchangé sinon.
+                'favorites_count' => $poi->favorites_count,
             ],
         ]);
     }
@@ -279,16 +281,16 @@ class FavoriteController extends Controller
             ], 404);
         }
 
-        $result = $user->toggleFavorite($event);
+        $added = $user->addToFavorites($event);
 
         return response()->json([
             'success' => true,
-            'message' => $result['action'] === 'added'
+            'message' => $added
                 ? 'Événement ajouté aux favoris'
-                : 'Événement retiré des favoris',
+                : 'Cet événement est déjà dans vos favoris',
             'data' => [
-                'is_favorited' => $result['is_favorited'],
-                'action' => $result['action'],
+                'is_favorited' => true,
+                'action' => $added ? 'added' : 'already_favorited',
             ],
         ]);
     }
@@ -341,16 +343,16 @@ class FavoriteController extends Controller
             ], 404);
         }
 
-        $result = $user->toggleFavorite($tour);
+        $added = $user->addToFavorites($tour);
 
         return response()->json([
             'success' => true,
-            'message' => $result['action'] === 'added'
+            'message' => $added
                 ? 'Tour ajouté aux favoris'
-                : 'Tour retiré des favoris',
+                : 'Ce tour est déjà dans vos favoris',
             'data' => [
-                'is_favorited' => $result['is_favorited'],
-                'action' => $result['action'],
+                'is_favorited' => true,
+                'action' => $added ? 'added' : 'already_favorited',
             ],
         ]);
     }
@@ -404,16 +406,16 @@ class FavoriteController extends Controller
             ], 404);
         }
 
-        $result = $user->toggleFavorite($activity);
+        $added = $user->addToFavorites($activity);
 
         return response()->json([
             'success' => true,
-            'message' => $result['action'] === 'added'
+            'message' => $added
                 ? 'Activité ajoutée aux favoris'
-                : 'Activité retirée des favoris',
+                : 'Cette activité est déjà dans vos favoris',
             'data' => [
-                'is_favorited' => $result['is_favorited'],
-                'action' => $result['action'],
+                'is_favorited' => true,
+                'action' => $added ? 'added' : 'already_favorited',
             ],
         ]);
     }
