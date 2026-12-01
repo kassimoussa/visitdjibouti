@@ -5,6 +5,7 @@
 #
 #   sudo deploy/nginx/apply.sh                       # applique (sauvegarde, nginx -t, reload)
 #   sudo deploy/nginx/apply.sh --rollback <dossier>  # restaure une sauvegarde
+#   deploy/nginx/apply.sh --check                    # rejoue les contrôles (cache image, gzip API)
 #
 # Sécurités :
 #  - refuse de s'appliquer si /etc/nginx/conf.d/antvidj.conf a changé depuis la préparation
@@ -34,11 +35,6 @@ nginx_test() {
     if [ -n "${NGINX_CONF_FILE:-}" ]; then nginx -t -c "$NGINX_CONF_FILE"; else nginx -t; fi
 }
 
-if [ "$NGINX_DIR" = /etc/nginx ] && [ "$(id -u)" -ne 0 ]; then
-    echo "Ce script doit être lancé avec sudo." >&2
-    exit 1
-fi
-
 rollback() {
     local dir="$1"
     [ -d "$dir" ] || { echo "Sauvegarde introuvable : $dir" >&2; exit 1; }
@@ -48,6 +44,39 @@ rollback() {
     $RELOAD_CMD
     echo "Configuration restaurée depuis $dir"
 }
+
+# Contrôles sur le serveur réel. Le reload est asynchrone : on réessaie jusqu'à 5 s avant de conclure.
+post_check() {
+    local status=0 img header i
+    img="$(cd "$APP_DIR/storage/app/public" && ls media/images/variants/*.webp 2>/dev/null | head -1 || true)"
+
+    header=""
+    if [ -n "$img" ]; then
+        for i in 1 2 3 4 5 6 7 8 9 10; do
+            header="$(curl -sI "http://127.0.0.1/storage/$img" | tr -d '\r' | grep -i '^cache-control' || true)"
+            [ -n "$header" ] && break; sleep 0.5
+        done
+        echo "Cache image  : ${header:-ABSENT (problème)}"; [ -n "$header" ] || status=1
+    fi
+
+    header=""
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        header="$(curl -s -o /dev/null -D - -H 'Accept: application/json' -H 'Accept-Encoding: gzip' 'http://127.0.0.1/api/pois?per_page=5' | tr -d '\r' | grep -i '^content-encoding' || true)"
+        [ -n "$header" ] && break; sleep 0.5
+    done
+    echo "gzip API     : ${header:-ABSENT (problème)}"; [ -n "$header" ] || status=1
+    return $status
+}
+
+if [ "${1:-}" = "--check" ]; then
+    post_check
+    exit $?
+fi
+
+if [ "$NGINX_DIR" = /etc/nginx ] && [ "$(id -u)" -ne 0 ]; then
+    echo "Ce script doit être lancé avec sudo." >&2
+    exit 1
+fi
 
 if [ "${1:-}" = "--rollback" ]; then
     rollback "${2:?usage: apply.sh --rollback <dossier de sauvegarde>}"
@@ -93,11 +122,7 @@ echo "nginx rechargé."
 
 if [ -z "${SKIP_POSTCHECK:-}" ]; then
     echo "--- Contrôles"
-    IMG="$(cd "$APP_DIR/storage/app/public" && ls media/images/variants/*.webp 2>/dev/null | head -1 || true)"
-    if [ -n "$IMG" ]; then
-        printf 'Cache image  : '; curl -sI "http://127.0.0.1/storage/$IMG" | tr -d '\r' | grep -i '^cache-control' || echo "ABSENT (problème)"
-    fi
-    printf 'gzip API     : '; curl -s -o /dev/null -D - -H 'Accept: application/json' -H 'Accept-Encoding: gzip' 'http://127.0.0.1/api/pois?per_page=5' | tr -d '\r' | grep -i '^content-encoding' || echo "ABSENT (problème)"
+    post_check || echo "Un contrôle a échoué : vérifiez, ou annulez avec la commande ci-dessous."
 fi
 
 echo
