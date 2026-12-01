@@ -43,26 +43,23 @@ sudo -u www-data php artisan media:generate-variants
 Toujours lancer la commande **en tant qu'utilisateur du serveur web** (`www-data`) : les dossiers `variants/` créés
 par un autre utilisateur ne seraient pas inscriptibles par PHP-FPM lors des prochains uploads.
 
-## Cache et compression (nginx, hors dépôt)
+## Cache et compression (nginx)
 
-Fichier : `/etc/nginx/conf.d/antvidj.conf`, dans le bloc `server { … }` :
+La configuration nginx du serveur est hors dépôt (`/etc/nginx/conf.d/antvidj.conf`). Les fichiers prêts à
+appliquer sont dans `deploy/nginx/` :
 
-```nginx
-location ^~ /storage/media/ {
-    try_files $uri =404;
-    add_header Cache-Control "public, max-age=2592000";   # 30 jours
-    access_log off;
-}
+| Fichier | Rôle |
+|---|---|
+| `antvidj.conf` | Site actuel + une `location ^~ /storage/media/` : `Cache-Control: public, max-age=2592000` (30 jours) sur les originaux et les variantes, 404 direct pour un fichier absent, et aucune exécution PHP dans ce dossier |
+| `gzip-json.conf` | `gzip_types application/json` (+ `gzip_vary`, niveau 5, minimum 1 Ko). `gzip on;` existe déjà dans `nginx.conf`, mais `gzip_types` y est commenté : seul `text/html` était compressé, donc l'API partait brute |
+| `apply.sh` | Applique tout : sauvegarde, `nginx -t`, `reload`, retour arrière automatique si le test échoue |
+
+```bash
+diff -u /etc/nginx/conf.d/antvidj.conf deploy/nginx/antvidj.conf     # relire (+10 lignes)
+sudo deploy/nginx/apply.sh                                           # appliquer
+sudo deploy/nginx/apply.sh --rollback /etc/nginx/backup-<date>-<pid> # annuler
 ```
 
-Et dans `/etc/nginx/nginx.conf` (bloc `http { … }`, `gzip on;` est déjà actif mais `gzip_types` est commenté :
-seul `text/html` est compressé, donc le JSON de l'API part brut) :
-
-```nginx
-gzip_vary on;
-gzip_comp_level 5;
-gzip_min_length 1024;
-gzip_types application/json;
-```
-
-Puis `sudo nginx -t && sudo systemctl reload nginx`.
+Le script refuse de s'appliquer si `antvidj.conf` a changé depuis la préparation (empreinte sha256), et ne
+fait jamais de `restart`. Une variante régénérée avec `--force` garde la même URL : les clients qui l'ont
+déjà en cache la conserveront jusqu'à 30 jours.
