@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesTranslation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,7 @@ use Illuminate\Support\Str;
 
 class Category extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesTranslation;
 
     protected $fillable = [
         'parent_id',
@@ -96,12 +97,7 @@ class Category extends Model
     {
         $locale = $locale ?: app()->getLocale();
 
-        return $this->translations()
-            ->where('locale', $locale)
-            ->first()
-                ?? $this->translations()
-                    ->where('locale', config('app.fallback_locale'))
-                    ->first();
+        return $this->resolveTranslation($locale, config('app.fallback_locale'));
     }
 
     /**

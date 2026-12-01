@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesTranslation;
 use App\Traits\Commentable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Activity extends Model
 {
-    use HasFactory, SoftDeletes, Commentable;
+    use HasFactory, SoftDeletes, Commentable, ResolvesTranslation;
 
     protected $fillable = [
         'tour_operator_id',
@@ -114,9 +115,7 @@ class Activity extends Model
     {
         $locale = $locale ?? app()->getLocale();
 
-        return $this->translations()
-            ->where('locale', $locale)
-            ->first() ?? $this->translations()->where('locale', 'fr')->first();
+        return $this->resolveTranslation($locale, 'fr');
     }
 
     /**

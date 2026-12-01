@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesTranslation;
 use App\Traits\Commentable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ use Illuminate\Support\Str;
 
 class TourOperator extends Model
 {
-    use HasFactory, Commentable;
+    use HasFactory, Commentable, ResolvesTranslation;
 
     protected $fillable = [
         'slug',
@@ -84,12 +85,7 @@ class TourOperator extends Model
     {
         $locale = $locale ?: app()->getLocale();
 
-        return $this->translations()
-            ->where('locale', $locale)
-            ->first()
-                ?? $this->translations()
-                    ->where('locale', config('app.fallback_locale', 'fr'))
-                    ->first();
+        return $this->resolveTranslation($locale, config('app.fallback_locale', 'fr'));
     }
 
     /**

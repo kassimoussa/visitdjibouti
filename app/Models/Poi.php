@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesTranslation;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
 
 class Poi extends Model
 {
-    use HasFactory;
+    use HasFactory, ResolvesTranslation;
 
     /**
      * The attributes that are mass assignable.
@@ -79,12 +80,7 @@ class Poi extends Model
     {
         $locale = $locale ?: app()->getLocale();
 
-        return $this->translations()
-            ->where('locale', $locale)
-            ->first()
-                ?? $this->translations()
-                    ->where('locale', config('app.fallback_locale'))
-                    ->first();
+        return $this->resolveTranslation($locale, config('app.fallback_locale'));
     }
 
     /**
@@ -251,10 +247,26 @@ class Poi extends Model
     }
 
     /**
+     * Favoris de ce POI (permet withCount('favorites') sur les listes).
+     */
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(UserFavorite::class, 'favoritable_id')
+            ->where('favoritable_type', static::class);
+    }
+
+    /**
      * Get favorites count for this POI.
+     *
+     * Utilise le compteur pré-calculé par withCount('favorites') quand il est présent
+     * (listes), sinon interroge la base (comportement historique).
      */
     public function getFavoritesCountAttribute(): int
     {
+        if (array_key_exists('favorites_count', $this->attributes)) {
+            return (int) $this->attributes['favorites_count'];
+        }
+
         return UserFavorite::where('favoritable_id', $this->id)
             ->where('favoritable_type', static::class)
             ->count();

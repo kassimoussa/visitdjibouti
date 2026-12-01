@@ -19,7 +19,7 @@ class EventController extends Controller
     {
         try {
             $query = Event::published()
-                ->with(['featuredImage', 'categories.translations', 'translations', 'tourOperator.translations']);
+                ->with(['featuredImage.translations', 'categories.translations', 'translations', 'tourOperator.translations']);
 
             // Search by title
             if ($request->filled('search')) {

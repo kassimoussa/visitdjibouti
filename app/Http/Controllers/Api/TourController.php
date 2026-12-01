@@ -30,6 +30,8 @@ class TourController extends Controller
                 })
                 ->with([
                     'tourOperator.translations',
+                    'tourOperator.logo',
+                    'featuredImage.translations',
                     'translations',
                 ]);
 

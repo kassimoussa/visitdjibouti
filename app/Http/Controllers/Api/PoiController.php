@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Poi;
+use App\Models\UserFavorite;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 /**
  * POI API Controller
@@ -58,13 +60,31 @@ use Illuminate\Support\Facades\Auth;
 class PoiController extends Controller
 {
     /**
+     * Relations chargées d'un coup pour tous les lieux d'une liste (évite un N+1 par lieu).
+     */
+    private const LIST_RELATIONS = [
+        'featuredImage.translations',
+        'categories.translations',
+        'categories.parent.translations',
+        'translations',
+        'tourOperators.translations',
+        'tourOperators.logo.translations',
+    ];
+
+    /**
+     * Dans une LISTE, la description des opérateurs est raccourcie (la fiche détaillée garde tout).
+     */
+    private const LIST_OPERATOR_DESCRIPTION_LIMIT = 200;
+
+    /**
      * Get all POIs with pagination, filtering, and search
      */
     public function index(Request $request): JsonResponse
     {
         try {
             $query = Poi::published()
-                ->with(['featuredImage', 'categories.translations', 'translations', 'tourOperators.translations']);
+                ->with(self::LIST_RELATIONS)
+                ->withCount('favorites');
 
             // Search by name
             if ($request->filled('search')) {
@@ -174,8 +194,9 @@ class PoiController extends Controller
 
             // Transform data
             $user = Auth::guard('sanctum')->user();
-            $transformedPois = $pois->getCollection()->map(function ($poi) use ($request, $user) {
-                return $this->transformPoi($poi, $request->header('Accept-Language', 'fr'), $user);
+            $favoritedIds = $this->favoritedPoiIds($pois->getCollection(), $user);
+            $transformedPois = $pois->getCollection()->map(function ($poi) use ($request, $user, $favoritedIds) {
+                return $this->transformPoi($poi, $request->header('Accept-Language', 'fr'), $user, $favoritedIds, true);
             });
 
             return response()->json([
@@ -269,7 +290,8 @@ class PoiController extends Controller
             }
 
             $query = Poi::published()
-                ->with(['featuredImage', 'categories.translations', 'translations'])
+                ->with(self::LIST_RELATIONS)
+                ->withCount('favorites')
                 ->whereHas('categories', function ($q) use ($categoryId) {
                     $q->where('categories.id', $categoryId);
                 });
@@ -279,8 +301,9 @@ class PoiController extends Controller
 
             $locale = $request->header('Accept-Language', 'fr');
             $user = Auth::guard('sanctum')->user();
-            $transformedPois = $pois->getCollection()->map(function ($poi) use ($locale, $user) {
-                return $this->transformPoi($poi, $locale, $user);
+            $favoritedIds = $this->favoritedPoiIds($pois->getCollection(), $user);
+            $transformedPois = $pois->getCollection()->map(function ($poi) use ($locale, $user, $favoritedIds) {
+                return $this->transformPoi($poi, $locale, $user, $favoritedIds, true);
             });
 
             return response()->json([
@@ -327,13 +350,14 @@ class PoiController extends Controller
             $radius = $request->get('radius', 10); // Default 10km radius
 
             $query = Poi::published()
-                ->with(['featuredImage', 'categories.translations', 'translations'])
+                ->with(self::LIST_RELATIONS)
                 ->selectRaw('
                              *,
                              (6371 * acos(cos(radians(?)) * cos(radians(latitude)) 
                              * cos(radians(longitude) - radians(?)) 
                              + sin(radians(?)) * sin(radians(latitude)))) AS distance
                          ', [$latitude, $longitude, $latitude])
+                ->withCount('favorites')
                 ->having('distance', '<=', $radius)
                 ->orderBy('distance');
 
@@ -342,8 +366,9 @@ class PoiController extends Controller
 
             $locale = $request->header('Accept-Language', 'fr');
             $user = Auth::guard('sanctum')->user();
-            $transformedPois = $pois->map(function ($poi) use ($locale, $user) {
-                $transformed = $this->transformPoi($poi, $locale, $user);
+            $favoritedIds = $this->favoritedPoiIds($pois, $user);
+            $transformedPois = $pois->map(function ($poi) use ($locale, $user, $favoritedIds) {
+                $transformed = $this->transformPoi($poi, $locale, $user, $favoritedIds, true);
                 $transformed['distance'] = round($poi->distance, 2); // Distance in km
 
                 return $transformed;
@@ -372,10 +397,15 @@ class PoiController extends Controller
     }
 
     /**
-     * Transform POI for list view
+     * Transform POI (liste ; la vue détaillée l'étend).
+     *
+     * @param  array<int, int>|null  $favoritedIds  ids des lieux favoris de l'utilisateur, indexés (préchargés pour une liste)
+     * @param  bool  $forList  true : description des opérateurs raccourcie
      */
-    private function transformPoi(Poi $poi, string $locale = 'fr', $user = null): array
+    private function transformPoi(Poi $poi, string $locale = 'fr', $user = null, ?array $favoritedIds = null, bool $forList = false): array
     {
+        $operatorDescriptionLimit = $forList ? self::LIST_OPERATOR_DESCRIPTION_LIMIT : null;
+
         $translation = $poi->translation($locale);
 
         return [
@@ -412,12 +442,14 @@ class PoiController extends Controller
                     'parent_name' => $category->parent ? ($category->parent->translation($locale)->name ?? $category->parent->name) : null,
                 ];
             }),
-            'tour_operators' => $this->transformTourOperators($poi->tourOperators, $locale),
+            'tour_operators' => $this->transformTourOperators($poi->tourOperators, $locale, $operatorDescriptionLimit),
             'has_tour_operators' => $poi->tourOperators->isNotEmpty(),
             'tour_operators_count' => $poi->tourOperators->count(),
-            'primary_tour_operator' => $this->getPrimaryTourOperator($poi->tourOperators, $locale),
+            'primary_tour_operator' => $this->getPrimaryTourOperator($poi->tourOperators, $locale, $operatorDescriptionLimit),
             'favorites_count' => $poi->favorites_count,
-            'is_favorited' => $user ? $poi->isFavoritedBy($user->id) : false,
+            'is_favorited' => $user
+                ? ($favoritedIds !== null ? isset($favoritedIds[$poi->id]) : $poi->isFavoritedBy($user->id))
+                : false,
             'created_at' => $poi->created_at->toISOString(),
             'updated_at' => $poi->updated_at->toISOString(),
         ];
@@ -575,17 +607,17 @@ class PoiController extends Controller
     /**
      * Transform tour operators collection for API response
      */
-    private function transformTourOperators($tourOperators, string $locale = 'fr'): array
+    private function transformTourOperators($tourOperators, string $locale = 'fr', ?int $descriptionLimit = null): array
     {
         if ($tourOperators->isEmpty()) {
             return [];
         }
 
-        return $tourOperators->map(function ($tourOperator) use ($locale) {
+        return $tourOperators->map(function ($tourOperator) use ($locale, $descriptionLimit) {
             return [
                 'id' => $tourOperator->id,
                 'name' => $tourOperator->getTranslatedName($locale),
-                'description' => $tourOperator->getTranslatedDescription($locale),
+                'description' => $this->limitText($tourOperator->getTranslatedDescription($locale), $descriptionLimit),
                 'slug' => $tourOperator->slug,
                 'service_type' => $tourOperator->pivot->service_type ?? 'guide',
                 'service_type_label' => $this->getServiceTypeLabel($tourOperator->pivot->service_type ?? 'guide', $locale),
@@ -616,7 +648,7 @@ class PoiController extends Controller
     /**
      * Get primary tour operator for this POI
      */
-    private function getPrimaryTourOperator($tourOperators, string $locale = 'fr'): ?array
+    private function getPrimaryTourOperator($tourOperators, string $locale = 'fr', ?int $descriptionLimit = null): ?array
     {
         if ($tourOperators->isEmpty()) {
             return null;
@@ -636,7 +668,7 @@ class PoiController extends Controller
         return [
             'id' => $operator->id,
             'name' => $operator->getTranslatedName($locale),
-            'description' => $operator->getTranslatedDescription($locale),
+            'description' => $this->limitText($operator->getTranslatedDescription($locale), $descriptionLimit),
             'slug' => $operator->slug,
             'service_type' => $operator->pivot->service_type ?? 'guide',
             'service_type_label' => $this->getServiceTypeLabel($operator->pivot->service_type ?? 'guide', $locale),
@@ -657,6 +689,43 @@ class PoiController extends Controller
                 'alt' => $operator->logo->translation($locale)->alt_text ?? '',
             ] : null,
         ];
+    }
+
+    /**
+     * Raccourcit un texte (null et chaînes courtes inchangés).
+     */
+    private function limitText(?string $text, ?int $limit): ?string
+    {
+        if ($limit === null || $text === null) {
+            return $text;
+        }
+
+        return Str::limit($text, $limit, '…');
+    }
+
+    /**
+     * Ids des lieux de la liste que l'utilisateur a en favori, en UNE requête (null si anonyme).
+     *
+     * @return array<int, int>|null
+     */
+    private function favoritedPoiIds($pois, $user): ?array
+    {
+        if (! $user) {
+            return null;
+        }
+
+        $ids = collect($pois)->pluck('id')->all();
+        if ($ids === []) {
+            return [];
+        }
+
+        return array_flip(
+            UserFavorite::forUser($user->id)
+                ->where('favoritable_type', Poi::class)
+                ->whereIn('favoritable_id', $ids)
+                ->pluck('favoritable_id')
+                ->all()
+        );
     }
 
     /**
