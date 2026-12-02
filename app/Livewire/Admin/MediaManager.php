@@ -62,7 +62,7 @@ class MediaManager extends Component
     protected function rules()
     {
         return [
-            'files.*' => 'nullable|file|max:10240|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm',
+            'files.*' => 'nullable|file|max:262144|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm',
             'translations.*.title' => 'nullable|string|max:255',
             'translations.*.alt_text' => 'nullable|string|max:255',
             'translations.*.description' => 'nullable|string',
@@ -160,7 +160,7 @@ class MediaManager extends Component
     {
         $this->validate([
             'files' => 'required|array|min:1',
-            'files.*' => 'required|file|max:10240|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm',
+            'files.*' => 'required|file|max:262144|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm',
             'translations.fr.title' => 'required|string|max:255', // Au moins le titre en français est requis
         ]);
 

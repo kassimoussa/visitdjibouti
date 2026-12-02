@@ -7,7 +7,9 @@ use App\Models\AppUser;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use App\Mail\WelcomeMail;
 
 class AnonymousAuthController extends Controller
 {
@@ -194,6 +196,19 @@ class AnonymousAuthController extends Controller
                 // Révoquer les anciens tokens et créer un nouveau token pour l'utilisateur complet
                 $user->tokens()->delete();
                 $token = $user->createToken('app-access')->plainTextToken;
+
+
+
+                // Send welcome email
+                try {
+                    Mail::to($user->email)->send(new WelcomeMail(
+                        userName: $user->name,
+                        email: $user->email
+                    ));
+                } catch (\Exception $e) {
+                    // Log error but don't fail the request
+                    \Log::error('Failed to send welcome email during conversion: ' . $e->getMessage());
+                }
 
                 return response()->json([
                     'status' => 'success',

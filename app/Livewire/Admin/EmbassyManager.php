@@ -72,6 +72,11 @@ class EmbassyManager extends Component
 
     public $filterLocale = 'fr'; // Langue pour l'affichage de la liste
 
+    // Tri
+    public $sortField = 'created_at';
+
+    public $sortDirection = 'desc';
+
     protected function rules()
     {
         $rules = [
@@ -110,6 +115,16 @@ class EmbassyManager extends Component
 
     protected $paginationTheme = 'bootstrap';
 
+    public function sortBy($field)
+    {
+        if ($this->sortField === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortField = $field;
+            $this->sortDirection = 'asc';
+        }
+    }
+
     public function render()
     {
         $embassies = Embassy::with(['translations'])
@@ -123,7 +138,7 @@ class EmbassyManager extends Component
             ->when($this->filterType, function ($query) {
                 $query->where('type', $this->filterType);
             })
-            ->orderBy('created_at', 'desc')
+            ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.settings.embassy-manager', [

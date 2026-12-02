@@ -1,0 +1,261 @@
+{
+  "success": true,
+  "locale": "ar",
+  "data": {
+    "country_presentation": {
+      "updated_at": "2026-12-02T14:29:28Z",
+      "card": {
+        "title": "اكتشف جيبوتي",
+        "subtitle": "تقديم البلد",
+        "teaser": "بحيرات مالحة وجزر بركانية ومن أجمل مواقع الغوص في العالم، بين البحر الأحمر والمحيط الهندي.",
+        "photo": {
+          "id": 1,
+          "slug": "hero",
+          "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+          "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+          "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+          "author": "Clovis conchou",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+        }
+      },
+      "hero": {
+        "title": "جمهورية جيبوتي",
+        "subtitle": "مستقلة منذ 27 يونيو 1977",
+        "photo": {
+          "id": 1,
+          "slug": "hero",
+          "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+          "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+          "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+          "author": "Clovis conchou",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+        }
+      },
+      "facts_title": "جيبوتي بالأرقام",
+      "facts": [
+        {
+          "slug": "area",
+          "icon": "area",
+          "label": "المساحة",
+          "value": "23,200 كم²"
+        },
+        {
+          "slug": "coast",
+          "icon": "coast",
+          "label": "الساحل",
+          "value": "372 كم"
+        },
+        {
+          "slug": "borders",
+          "icon": "borders",
+          "label": "الحدود البرية",
+          "value": "520 كم"
+        },
+        {
+          "slug": "regions",
+          "icon": "regions",
+          "label": "المناطق",
+          "value": "5"
+        },
+        {
+          "slug": "highest",
+          "icon": "highest",
+          "label": "أعلى نقطة (جبل موسى علي)",
+          "value": "2,020 م"
+        },
+        {
+          "slug": "lowest",
+          "icon": "lowest",
+          "label": "أخفض نقطة (بحيرة عسل)",
+          "value": "‎−153 م"
+        }
+      ],
+      "sections": [
+        {
+          "slug": "geography",
+          "icon": "geography",
+          "title": "الجغرافيا والموقع الاستراتيجي",
+          "body": "نالت جمهورية جيبوتي استقلالها في 27 يونيو 1977، وتبلغ مساحتها 23,200 كيلومتر مربع، ولها حدود برية طولها 520 كيلومتراً مع إريتريا وإثيوبيا والصومال، وساحل طوله 372 كيلومتراً على امتداد مضيق باب المندب وخليج تاجورة وخليج عدن، بين خطي عرض 11°00′ و12°41′ شمالاً وخطي طول 41°45′ و43°15′ شرقاً.\n\nتقع جمهورية جيبوتي في القرن الأفريقي، عند ملتقى البحر الأحمر والمحيط الهندي، وتتمتع بموقع جغرافي استراتيجي على أحد أهم طرق الملاحة البحرية في العالم، وهي المنفذ الطبيعي لدول المنطقة غير الساحلية.",
+          "photos": []
+        },
+        {
+          "slug": "administrative-organization",
+          "icon": "admin",
+          "title": "التنظيم الإداري",
+          "body": "تنقسم البلاد إلى خمس مناطق (علي صبيح، عرتا، دخيل، أوبوك، تاجورة). أما مدينة جيبوتي، التي تتركز فيها شبه كامل الحياة الاقتصادية والتجارية، فتتمتع بوضع خاص، وهي مقسمة إلى ثلاث بلديات (رأس ديكا وبولاوس وبلبلا) وتضم وحدها أكثر قليلاً من 65% من مجموع سكان البلاد.",
+          "photos": []
+        },
+        {
+          "slug": "relief",
+          "icon": "relief",
+          "title": "التضاريس",
+          "body": "تتمحور أراضي البلاد حول تجويف خليج تاجورة الذي يبلغ عرضه 45 كيلومتراً. والتضاريس وعرة جداً، ويتراوح الارتفاع بين 2,020 متراً عند جبل موسى علي وانخفاض يبلغ 153 متراً تحت مستوى سطح البحر في منخفض بحيرة عسل.",
+          "photos": [
+            {
+              "id": 2,
+              "slug": "relief",
+              "url": "http://127.0.0.1:8766/storage/media/images/goda-mountains-national-park-of-foret-du-day-cropped_1796221748_wfkk95.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w1200.webp",
+              "author": "Singlab",
+              "license": "CC BY-SA 3.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_(cropped).jpg"
+            }
+          ]
+        },
+        {
+          "slug": "lakes-and-islands",
+          "icon": "water",
+          "title": "البحيرات والجزر",
+          "body": "المجاري المائية عبارة بالكامل عن أودية موسمية تصرّف مياهها نحو البحر أو نحو السهول الغربية. والبيئتان المائيتان الدائمتان الوحيدتان هما بحيرتا آبي وعسل، وهذه الأخيرة محلول ملحي حقيقي يحتوي على 370 غراماً من الملح في كل لتر من الماء. أما البيئة الجزرية فتتمثل في الجزر المرجانية موشا ومسكالي قبالة مدينة جيبوتي، وأرخبيل الإخوة السبعة البركاني في مضيق باب المندب.",
+          "photos": [
+            {
+              "id": 3,
+              "slug": "lake-assal",
+              "url": "http://127.0.0.1:8766/storage/media/images/lake-assal-1-djibouti_1796221752_40arxz.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w1200.webp",
+              "author": "Fishercd",
+              "license": "Domaine public",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Assal_1-Djibouti.jpg"
+            },
+            {
+              "id": 4,
+              "slug": "lake-abbe",
+              "url": "http://127.0.0.1:8766/storage/media/images/lac-abbe-01_1796221755_su6e3f.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w1200.webp",
+              "author": "Rolf Cosar",
+              "license": "CC BY 3.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-01.JPG"
+            }
+          ]
+        },
+        {
+          "slug": "climate",
+          "icon": "climate",
+          "title": "المناخ",
+          "body": "المناخ مداري جاف يتميز بفصلين متمايزين. من أكتوبر إلى أبريل يسود الفصل البارد، برياح شرقية رطبة ودرجات حرارة تشبه صيف البحر الأبيض المتوسط. ومن يونيو إلى أغسطس يسود الفصل الحار، بدرجات حرارة مرتفعة ورياح غربية جافة ولافحة. أما شهرا مايو وسبتمبر فهما شهران انتقاليان تنقلب فيهما اتجاهات الرياح، مما يتسبب في فترات سكون تام ترفع نسبة الرطوبة.\n\nويتسم نظام الأمطار بعدم الانتظام الشديد، إذ تتفاوت كميات الهطول السنوية تفاوتاً كبيراً من سنة إلى أخرى.",
+          "photos": [
+            {
+              "id": 5,
+              "slug": "desert",
+              "url": "http://127.0.0.1:8766/storage/media/images/desert-djibouti_1796221759_rngg1k.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w1200.webp",
+              "author": "Clovis conchou",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert,_Djibouti.jpg"
+            }
+          ]
+        },
+        {
+          "slug": "coast-and-biodiversity",
+          "icon": "coast",
+          "title": "الساحل والتنوع البيولوجي",
+          "body": "ساحل جيبوتي بكر، ومخزونات الثروة السمكية فيه محفوظة نسبياً بشكل جيد. ويعتبر المتخصصون في الغوص وفي الحياة البحرية، منذ القائد كوستو، أن بعض المواقع حدائق نباتية حقيقية تحت الماء. ويُعدّ أرخبيل الإخوة السبعة على الأرجح من أجمل مواقع الغوص في العالم. كما يشكل هذا الأرخبيل، المكوّن من جزر بركانية قاحلة، ممراً لهجرة العديد من الطيور القادمة من المناطق الشمالية في أوروبا وآسيا. أما الأرخبيل الآخر، جزر موشا ومسكالي، فيضم عدة غابات من أشجار المانغروف وشواطئ ذات رمال ناعمة.",
+          "photos": [
+            {
+              "id": 6,
+              "slug": "maskali",
+              "url": "http://127.0.0.1:8766/storage/media/images/ile-maskali-djibouti_1796221763_pbb2jm.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w1200.webp",
+              "author": "Clovis conchou",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_maskali,_Djibouti.jpg"
+            },
+            {
+              "id": 7,
+              "slug": "moucha",
+              "url": "http://127.0.0.1:8766/storage/media/images/superbe-plage-de-lile-moucha-baignee-par-une-mer-emeraude-a-djibouti_1796221767_yaewlr.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w1200.webp",
+              "author": "Anai171",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Superbe_plage_de_l%27%C3%AEle_Moucha,_baign%C3%A9e_par_une_mer_%C3%A9meraude,_%C3%A0_Djibouti.jpg"
+            }
+          ]
+        }
+      ],
+      "credits": {
+        "title": "حقوق الصور",
+        "source": "الصور: ويكيميديا كومنز",
+        "items": [
+          {
+            "id": 1,
+            "slug": "hero",
+            "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+          },
+          {
+            "id": 2,
+            "slug": "relief",
+            "url": "http://127.0.0.1:8766/storage/media/images/goda-mountains-national-park-of-foret-du-day-cropped_1796221748_wfkk95.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w1200.webp",
+            "author": "Singlab",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_(cropped).jpg"
+          },
+          {
+            "id": 3,
+            "slug": "lake-assal",
+            "url": "http://127.0.0.1:8766/storage/media/images/lake-assal-1-djibouti_1796221752_40arxz.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w1200.webp",
+            "author": "Fishercd",
+            "license": "Domaine public",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Assal_1-Djibouti.jpg"
+          },
+          {
+            "id": 4,
+            "slug": "lake-abbe",
+            "url": "http://127.0.0.1:8766/storage/media/images/lac-abbe-01_1796221755_su6e3f.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w1200.webp",
+            "author": "Rolf Cosar",
+            "license": "CC BY 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-01.JPG"
+          },
+          {
+            "id": 5,
+            "slug": "desert",
+            "url": "http://127.0.0.1:8766/storage/media/images/desert-djibouti_1796221759_rngg1k.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert,_Djibouti.jpg"
+          },
+          {
+            "id": 6,
+            "slug": "maskali",
+            "url": "http://127.0.0.1:8766/storage/media/images/ile-maskali-djibouti_1796221763_pbb2jm.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_maskali,_Djibouti.jpg"
+          },
+          {
+            "id": 7,
+            "slug": "moucha",
+            "url": "http://127.0.0.1:8766/storage/media/images/superbe-plage-de-lile-moucha-baignee-par-une-mer-emeraude-a-djibouti_1796221767_yaewlr.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w1200.webp",
+            "author": "Anai171",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Superbe_plage_de_l%27%C3%AEle_Moucha,_baign%C3%A9e_par_une_mer_%C3%A9meraude,_%C3%A0_Djibouti.jpg"
+          }
+        ]
+      }
+    }
+  }
+}

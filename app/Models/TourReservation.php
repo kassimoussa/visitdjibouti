@@ -18,11 +18,22 @@ class TourReservation extends Model
     ];
 
     /**
+     * Relations to always load with the model.
+     */
+    protected $with = ['tour', 'tour.tourOperator'];
+
+    /**
+     * Hide redundant fields from API responses.
+     */
+    protected $hidden = ['tour_id', 'app_user_id'];
+
+    /**
      * Get the tour that this reservation belongs to.
+     * Include soft-deleted tours to preserve reservation history.
      */
     public function tour()
     {
-        return $this->belongsTo(Tour::class);
+        return $this->belongsTo(Tour::class)->withTrashed();
     }
 
     /**

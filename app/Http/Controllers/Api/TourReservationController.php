@@ -19,10 +19,13 @@ class TourReservationController extends Controller
      */
     public function index(Request $request)
     {
+        // Set locale based on Accept-Language header
+        $locale = $request->header('Accept-Language', config('app.locale', 'fr'));
+        app()->setLocale($locale);
+
         $user = $request->user();
 
         $reservations = TourReservation::where('app_user_id', $user->id)
-            ->with(['tour.translations', 'tour.tourOperator.translations']) // Eager load tour and operator details
             ->latest() // Order by created_at descending
             ->paginate(15);
 
@@ -136,13 +139,14 @@ class TourReservationController extends Controller
      */
     public function show(Request $request, TourReservation $reservation)
     {
+        // Set locale based on Accept-Language header
+        $locale = $request->header('Accept-Language', config('app.locale', 'fr'));
+        app()->setLocale($locale);
+
         // Authorize that the user owns the reservation
         if ($request->user()->id !== $reservation->app_user_id) {
             return response()->json(['success' => false, 'message' => 'This action is unauthorized.'], 403);
         }
-
-        // Eager load details for the response
-        $reservation->load(['tour.translations', 'tour.tourOperator.translations']);
 
         return response()->json([
             'success' => true,

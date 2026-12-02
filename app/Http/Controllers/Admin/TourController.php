@@ -71,7 +71,7 @@ class TourController extends Controller
 
         try {
             $tour->update([
-                'status' => 'active',
+                'status' => 'approved',
                 'approved_at' => now(),
                 'approved_by_admin_user_id' => auth()->guard('admin')->id(),
                 'rejection_reason' => null,

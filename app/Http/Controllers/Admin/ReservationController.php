@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\Poi;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\DB;
 
 class ReservationController extends Controller
@@ -56,13 +57,19 @@ class ReservationController extends Controller
             ->map(function ($item) {
                 $poi = Poi::with('translations')->find($item->reservable_id);
 
+                if (! $poi) {
+                    return null;
+                }
+
                 return [
                     'id' => $poi->id,
                     'name' => $poi->translation('fr')->name ?? 'Sans nom',
                     'slug' => $poi->slug,
                     'reservations_count' => $item->reservations_count,
                 ];
-            });
+            })
+            ->filter()
+            ->values();
 
         // Top Events les plus réservés
         $topEvents = DB::table('reservations')
@@ -74,6 +81,7 @@ class ReservationController extends Controller
             })
             ->where('reservations.reservable_type', Event::class)
             ->where('reservations.status', '!=', 'cancelled')
+            ->whereNull('events.deleted_at')
             ->groupBy('reservable_id')
             ->orderByDesc('reservations_count')
             ->limit(5)
@@ -81,13 +89,19 @@ class ReservationController extends Controller
             ->map(function ($item) {
                 $event = Event::with('translations')->find($item->reservable_id);
 
+                if (! $event) {
+                    return null;
+                }
+
                 return [
                     'id' => $event->id,
                     'name' => $event->translation('fr')->title ?? 'Sans nom',
                     'slug' => $event->slug,
                     'reservations_count' => $item->reservations_count,
                 ];
-            });
+            })
+            ->filter()
+            ->values();
 
         // Réservations récentes
         $recentReservations = Reservation::with(['reservable.translations', 'appUser'])
@@ -104,12 +118,125 @@ class ReservationController extends Controller
     }
 
     /**
-     * Export reservations to CSV
+     * Export reservations (CSV or Excel)
      */
-    public function export(Request $request)
+    public function export(Request $request): StreamedResponse
     {
-        // TODO: Implement export functionality
-        return response()->json(['message' => 'Export functionality to be implemented']);
+        $format   = $request->get('format', 'csv');
+        $status   = $request->get('status');
+        $type     = $request->get('type');
+        $dateFrom = $request->get('date_from');
+        $dateTo   = $request->get('date_to');
+
+        $reservations = Reservation::with(['reservable.translations', 'appUser'])
+            ->when($status, fn ($q) => $q->where('status', $status))
+            ->when($type === 'poi', fn ($q) => $q->forPois())
+            ->when($type === 'event', fn ($q) => $q->forEvents())
+            ->when($dateFrom, fn ($q) => $q->where('reservation_date', '>=', $dateFrom))
+            ->when($dateTo, fn ($q) => $q->where('reservation_date', '<=', $dateTo))
+            ->orderByDesc('reservation_date')
+            ->get();
+
+        return $format === 'excel'
+            ? $this->exportExcel($reservations)
+            : $this->exportCsv($reservations);
+    }
+
+    /**
+     * Build the rows array shared by both exporters.
+     */
+    private function buildRows($reservations): array
+    {
+        $headers = [
+            'N° Confirmation', 'Type', 'Contenu', 'Nom', 'Email',
+            'Téléphone', 'Date réservation', 'Heure', 'Nb personnes',
+            'Statut', 'Statut paiement', 'Montant (DJF)',
+            'Exigences spéciales', 'Créé le',
+        ];
+
+        $rows = [$headers];
+
+        foreach ($reservations as $res) {
+            $type        = $res->reservable_type === Poi::class ? 'POI' : 'Événement';
+            $contentName = '';
+            if ($res->reservable) {
+                $tr = $res->reservable->translation('fr');
+                $contentName = $tr ? ($tr->name ?? $tr->title ?? '') : '';
+            }
+
+            $rows[] = [
+                $res->confirmation_number ?? '',
+                $type,
+                $contentName,
+                $res->user_name ?? '',
+                $res->user_email ?? '',
+                $res->user_phone ?? '',
+                $res->reservation_date?->format('d/m/Y') ?? '',
+                $res->reservation_time?->format('H:i') ?? '',
+                $res->number_of_people ?? '',
+                $res->status ?? '',
+                $res->payment_status ?? '',
+                $res->payment_amount ?? '',
+                $res->special_requirements ?? '',
+                $res->created_at->format('d/m/Y H:i'),
+            ];
+        }
+
+        return $rows;
+    }
+
+    private function exportCsv($reservations): StreamedResponse
+    {
+        $filename = 'reservations_' . now()->format('Y-m-d_H-i') . '.csv';
+        $rows     = $this->buildRows($reservations);
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            // BOM UTF-8 pour Excel
+            fputs($out, "\xEF\xBB\xBF");
+            foreach ($rows as $row) {
+                fputcsv($out, $row, ';');
+            }
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    private function exportExcel($reservations): StreamedResponse
+    {
+        $filename = 'reservations_' . now()->format('Y-m-d_H-i') . '.xls';
+        $rows     = $this->buildRows($reservations);
+
+        return response()->streamDownload(function () use ($rows) {
+            // SpreadsheetML (XML) — ouvert nativement par Excel sans bibliothèque
+            echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+            echo '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"' . "\n";
+            echo '  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' . "\n";
+
+            // Styles
+            echo '<Styles>';
+            echo '<Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#1F4E79" ss:Pattern="Solid"/><Font ss:Bold="1" ss:Color="#FFFFFF"/></Style>';
+            echo '<Style ss:ID="d"><Alignment ss:WrapText="1"/></Style>';
+            echo '</Styles>';
+
+            echo '<Worksheet ss:Name="Réservations"><Table>' . "\n";
+
+            foreach ($rows as $i => $row) {
+                $styleId = $i === 0 ? 'h' : 'd';
+                echo '<Row>';
+                foreach ($row as $cell) {
+                    $escaped = htmlspecialchars((string) $cell, ENT_XML1, 'UTF-8');
+                    echo "<Cell ss:StyleID=\"{$styleId}\"><Data ss:Type=\"String\">{$escaped}</Data></Cell>";
+                }
+                echo '</Row>' . "\n";
+            }
+
+            echo '</Table></Worksheet></Workbook>';
+        }, $filename, [
+            'Content-Type'        => 'application/vnd.ms-excel; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ]);
     }
 
     /**

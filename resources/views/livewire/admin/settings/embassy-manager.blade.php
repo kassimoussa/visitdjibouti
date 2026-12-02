@@ -79,6 +79,16 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th width="100">
+                            <a href="#" wire:click.prevent="sortBy('country_code')" class="text-decoration-none text-dark d-flex align-items-center gap-1">
+                                Pays
+                                @if($sortField === 'country_code')
+                                    <i class="fas fa-sort-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
+                                @else
+                                    <i class="fas fa-sort text-muted opacity-50"></i>
+                                @endif
+                            </a>
+                        </th>
                         <th>Ambassade</th>
                         <th>Type</th>
                         <th>Contact</th>
@@ -90,20 +100,28 @@
                     @forelse($embassies as $embassy)
                         <tr>
                             <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="me-3">
-                                        <i class="fas fa-flag fa-lg text-primary"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="mb-1">{{ $embassy->getTranslatedName($filterLocale) }}</h6>
-                                        @if($embassy->getTranslatedAmbassadorName($filterLocale))
-                                            <small class="text-muted">{{ $embassy->getTranslatedAmbassadorName($filterLocale) }}</small>
-                                        @endif
-                                        @if($embassy->country_code)
-                                            <span class="badge bg-secondary ms-1">{{ $embassy->country_code }}</span>
-                                        @endif
-                                    </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    @if($embassy->flag_code)
+                                        <img src="https://flagcdn.com/h40/{{ $embassy->flag_code }}.png"
+                                             alt="Drapeau {{ $embassy->country_code }}"
+                                             class="rounded"
+                                             style="width: 45px; height: 30px; object-fit: cover; box-shadow: 0 1px 3px rgba(0,0,0,0.2);"
+                                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2745%27 height=%2730%27%3E%3Crect width=%2745%27 height=%2730%27 fill=%27%23e9ecef%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2710%27 fill=%27%236c757d%27%3E?%3C/text%3E%3C/svg%3E';">
+                                        <span class="badge bg-secondary">{{ $embassy->country_code }}</span>
+                                    @else
+                                        <div style="width: 45px; height: 30px; background: #e9ecef; border-radius: 3px;"
+                                             class="d-flex align-items-center justify-content-center flex-shrink-0">
+                                            <i class="fas fa-flag text-muted"></i>
+                                        </div>
+                                        <span class="badge bg-light text-muted">N/A</span>
+                                    @endif
                                 </div>
+                            </td>
+                            <td>
+                                <h6 class="mb-1">{{ $embassy->getTranslatedName($filterLocale) }}</h6>
+                                @if($embassy->getTranslatedAmbassadorName($filterLocale))
+                                    <small class="text-muted">{{ $embassy->getTranslatedAmbassadorName($filterLocale) }}</small>
+                                @endif
                             </td>
                             <td>
                                 <span class="badge bg-{{ $embassy->type === 'foreign_in_djibouti' ? 'info' : 'success' }}">
@@ -163,7 +181,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center py-5">
+                            <td colspan="6" class="text-center py-5">
                                 <div class="text-muted">
                                     <i class="fas fa-building fa-3x mb-3 d-block"></i>
                                     @if($search || $filterType)

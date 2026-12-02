@@ -38,6 +38,16 @@ class TourOperator extends Model
     ];
 
     /**
+     * Hide all translations, only show the one for current locale.
+     */
+    protected $hidden = ['translations'];
+
+    /**
+     * Append the translation for current locale.
+     */
+    protected $appends = ['translation'];
+
+    /**
      * Boot method pour générer le slug automatiquement
      */
     protected static function boot()
@@ -86,6 +96,14 @@ class TourOperator extends Model
         $locale = $locale ?: app()->getLocale();
 
         return $this->resolveTranslation($locale, config('app.fallback_locale', 'fr'));
+    }
+
+    /**
+     * Get translation attribute for API responses.
+     */
+    public function getTranslationAttribute()
+    {
+        return $this->translation();
     }
 
     /**

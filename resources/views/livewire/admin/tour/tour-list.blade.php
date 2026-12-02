@@ -37,6 +37,10 @@
                         <select wire:model.live="statusFilter" class="form-select" id="statusFilter">
                             <option value="">Tous les statuts</option>
                             <option value="active">Actif</option>
+                            <option value="approved">Approuvé</option>
+                            <option value="pending_approval">En attente d'approbation</option>
+                            <option value="draft">Brouillon</option>
+                            <option value="rejected">Rejeté</option>
                             <option value="suspended">Suspendu</option>
                             <option value="archived">Archivé</option>
                         </select>
@@ -153,9 +157,23 @@
                                     <td>
                                         <span class="badge
                                             @if($tour->status === 'active') bg-success
-                                            @elseif($tour->status === 'suspended') bg-warning
+                                            @elseif($tour->status === 'approved') bg-success
+                                            @elseif($tour->status === 'pending_approval') bg-warning text-dark
+                                            @elseif($tour->status === 'rejected') bg-danger
+                                            @elseif($tour->status === 'draft') bg-secondary
+                                            @elseif($tour->status === 'suspended') bg-warning text-dark
+                                            @elseif($tour->status === 'archived') bg-dark
                                             @else bg-secondary @endif">
-                                            {{ ucfirst($tour->status) }}
+                                            @switch($tour->status)
+                                                @case('active') Actif @break
+                                                @case('approved') Approuvé @break
+                                                @case('pending_approval') En attente @break
+                                                @case('rejected') Rejeté @break
+                                                @case('draft') Brouillon @break
+                                                @case('suspended') Suspendu @break
+                                                @case('archived') Archivé @break
+                                                @default {{ ucfirst($tour->status) }}
+                                            @endswitch
                                         </span>
                                     </td> 
                                     <td>

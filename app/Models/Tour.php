@@ -70,6 +70,16 @@ class Tour extends Model
     ];
 
     /**
+     * Hide all translations, only show the one for current locale.
+     */
+    protected $hidden = ['translations'];
+
+    /**
+     * Append the translation for current locale.
+     */
+    protected $appends = ['translation'];
+
+    /**
      * Boot the model.
      */
     protected static function boot()
@@ -146,6 +156,14 @@ class Tour extends Model
         $locale = $locale ?: app()->getLocale();
 
         return $this->resolveTranslation($locale, config('app.fallback_locale'));
+    }
+
+    /**
+     * Get translation attribute for API responses.
+     */
+    public function getTranslationAttribute()
+    {
+        return $this->translation();
     }
 
     /**

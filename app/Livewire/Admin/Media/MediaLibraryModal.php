@@ -39,7 +39,7 @@ class MediaLibraryModal extends Component
     public function uploadFile()
     {
         $this->validate([
-            'upload' => 'required|file|max:20480|mimes:jpg,jpeg,png,gif,webp,svg,mp4',
+            'upload' => 'required|file|max:262144|mimes:jpg,jpeg,png,gif,webp,svg,mp4',
         ]);
 
         $file = $this->upload;

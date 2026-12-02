@@ -86,6 +86,8 @@ class TourDetails extends Component
             'rejected' => ['label' => 'Rejeté', 'color' => 'danger'],
             'active' => ['label' => 'Actif', 'color' => 'primary'],
             'inactive' => ['label' => 'Inactif', 'color' => 'secondary'],
+            'suspended' => ['label' => 'Suspendu', 'color' => 'warning'],
+            'archived' => ['label' => 'Archivé', 'color' => 'dark'],
         ];
 
         return $statuses[$this->tour->status] ?? ['label' => 'Inconnu', 'color' => 'secondary'];

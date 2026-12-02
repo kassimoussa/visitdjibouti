@@ -119,7 +119,7 @@
                                 <i class="fas fa-phone me-2"></i>{{ $registration->appUser->phone }}
                             </p>
                         @endif
-                        <a href="{{ route('admin.app-users.show', $registration->appUser->id) }}" class="btn btn-sm btn-outline-primary mt-2">
+                        <a href="{{ route('app-users.show', $registration->appUser->id) }}" class="btn btn-sm btn-outline-primary mt-2">
                             Voir le profil
                         </a>
                     @else

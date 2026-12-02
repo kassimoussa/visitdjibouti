@@ -17,9 +17,23 @@
                     <a href="{{ route('reservations.dashboard') }}" class="btn btn-outline-primary">
                         <i class="fas fa-chart-line me-1"></i> Tableau de bord
                     </a>
-                    <a href="{{ route('reservations.export') }}" class="btn btn-outline-success">
-                        <i class="fas fa-download me-1"></i> Exporter
-                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-download me-1"></i> Exporter
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('reservations.export', ['format' => 'csv']) }}">
+                                    <i class="fas fa-file-csv me-2 text-success"></i> CSV (.csv)
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('reservations.export', ['format' => 'excel']) }}">
+                                    <i class="fas fa-file-excel me-2 text-success"></i> Excel (.xls)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

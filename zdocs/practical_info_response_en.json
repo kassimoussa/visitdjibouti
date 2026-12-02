@@ -1,0 +1,327 @@
+{
+  "success": true,
+  "locale": "en",
+  "data": {
+    "practical_info": {
+      "intro": "Everything you need to know before and during your stay in Djibouti.",
+      "disclaimer": "Information taken from the guide of the Djibouti National Tourism Agency. Prices, opening hours and regulations may change: please check before you travel.",
+      "emergency_numbers": [
+        {
+          "id": 146,
+          "label": "Police emergency",
+          "number": "17",
+          "tel": "17",
+          "emphasize": true
+        },
+        {
+          "id": 147,
+          "label": "Fire brigade",
+          "number": "18",
+          "tel": "18",
+          "emphasize": true
+        },
+        {
+          "id": 148,
+          "label": "Central police station",
+          "number": "35 38 91",
+          "tel": null,
+          "emphasize": false
+        },
+        {
+          "id": 149,
+          "label": "Gendarmerie",
+          "number": "35 10 03",
+          "tel": null,
+          "emphasize": false
+        },
+        {
+          "id": 150,
+          "label": "Telephone faults",
+          "number": "13",
+          "tel": "13",
+          "emphasize": false
+        },
+        {
+          "id": 151,
+          "label": "Directory enquiries",
+          "number": "12 – 16",
+          "tel": null,
+          "emphasize": false
+        }
+      ],
+      "sections": [
+        {
+          "id": 147,
+          "slug": "visa",
+          "icon": "visa",
+          "title": "Visa and entry requirements",
+          "blocks": [
+            {
+              "id": 576,
+              "type": "paragraph",
+              "title": null,
+              "text": "Most travellers need to apply for an e-visa before departure, on the government’s official portal. Conditions (eligible nationalities, length of stay, fee) may change: check them before you book.",
+              "muted": false
+            },
+            {
+              "id": 577,
+              "type": "link",
+              "label": "Official e-visa portal",
+              "url": "https://evisa.gouv.dj"
+            },
+            {
+              "id": 578,
+              "type": "bullets",
+              "title": null,
+              "intro": "To apply for a tourist visa at a Djiboutian embassy, you will need:",
+              "items": [
+                "a passport valid for at least 6 months",
+                "2 passport photos",
+                "a copy of your return flight ticket",
+                "2 visa application forms"
+              ],
+              "note": null
+            },
+            {
+              "id": 579,
+              "type": "paragraph",
+              "title": null,
+              "text": "Embassy contact details are in the “Embassies” section of the home screen.",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "id": 148,
+          "slug": "money",
+          "icon": "money",
+          "title": "Money and communications",
+          "blocks": [
+            {
+              "id": 580,
+              "type": "paragraph",
+              "title": "Currency",
+              "text": "The Djibouti franc (DJF) is pegged to the US dollar: 1 USD = 177.721 DJF. International credit cards are accepted.",
+              "muted": false
+            },
+            {
+              "id": 581,
+              "type": "paragraph",
+              "title": "Tipping",
+              "text": "It is customary to tip in restaurants (about 500 DJF) and car guards (100 DJF for more than an hour).",
+              "muted": false
+            },
+            {
+              "id": 582,
+              "type": "paragraph",
+              "title": "Telephone",
+              "text": "To call Djibouti from abroad: +253. To call abroad from Djibouti: 00 + country code + number. Prepaid cards come in 500, 1,000, 2,000, 5,000 or 10,000 DJF. SIM cards are sold at Djibouti Telecom kiosks for 2,000 DJF (photo ID required).",
+              "muted": false
+            },
+            {
+              "id": 583,
+              "type": "paragraph",
+              "title": "Internet",
+              "text": "Internet is widely available. There are many internet cafés in town, on Rue d’Éthiopie, and Wi-Fi is increasingly common in hotels and restaurants.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 149,
+          "slug": "on-site",
+          "icon": "on_site",
+          "title": "On the ground",
+          "blocks": [
+            {
+              "id": 584,
+              "type": "paragraph",
+              "title": "Time difference",
+              "text": "Djibouti is on GMT+3: add 2 hours to French time in winter and 1 hour in summer.",
+              "muted": false
+            },
+            {
+              "id": 585,
+              "type": "paragraph",
+              "title": "Languages spoken",
+              "text": "French, English, Arabic, Afar and Somali.",
+              "muted": false
+            },
+            {
+              "id": 586,
+              "type": "bullets",
+              "title": "Public holidays",
+              "intro": null,
+              "items": [
+                "1 January: New Year’s Day",
+                "1 May: Labour Day",
+                "27 and 28 June: Independence Day",
+                "25 December: Christmas",
+                "Eid al-Fitr: end of Ramadan",
+                "Eid al-Adha: feast of the sacrifice",
+                "1 Muharram: Islamic New Year",
+                "Mawlid: birth of the Prophet",
+                "Isra and Mi’raj: ascension of the Prophet"
+              ],
+              "note": "Islamic holidays follow the lunar calendar, so their dates change from year to year."
+            },
+            {
+              "id": 587,
+              "type": "paragraph",
+              "title": "Local laws",
+              "text": "Drinking alcohol is permitted, but public sale of alcohol is prohibited in the interior of the country and in the working-class districts of the capital (except in hotels and lodges), as well as to minors. Public drunkenness is an offence punishable by two years in prison.\n\nDrug use and trafficking are severely punished (1 to 20 years in prison, plus fines). Displaying, producing, handing over or selling objects, images, films or recordings contrary to public decency is punishable by imprisonment. Rape, sexual assault and procuring are very severely punished.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 150,
+          "slug": "climate",
+          "icon": "climate",
+          "title": "When to go",
+          "blocks": [
+            {
+              "id": 588,
+              "type": "paragraph",
+              "title": null,
+              "text": "The climate is hot and arid tropical. The ideal period runs from November to April: pleasant and mild, with an average temperature of 26 °C that can rise to 33 °C. From May to October the heat is intense and travel is not recommended; temperatures can reach 48 °C in the shade.\n\nDiving is possible all year round, but the best period is November to February, during the migration of whale sharks and whales.\n\nWeather information (Civil Aviation and Meteorology Department): 21 35 09 90, extension 370.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 151,
+          "slug": "health",
+          "icon": "health",
+          "title": "Health",
+          "blocks": [
+            {
+              "id": 589,
+              "type": "paragraph",
+              "title": null,
+              "text": "In a medical emergency, you are strongly advised to go to one of the following two hospitals.",
+              "muted": false
+            },
+            {
+              "id": 590,
+              "type": "contacts",
+              "title": "French Military Hospital (CHA Bouffard)",
+              "address": null,
+              "rows": [
+                {
+                  "label": "Outpatient care",
+                  "number": "+253 21 45 30 23",
+                  "tel": "+25321453023",
+                  "emphasize": false
+                },
+                {
+                  "label": "ENT, ophthalmology and dental consultations",
+                  "number": "+253 21 45 30 09",
+                  "tel": "+25321453009",
+                  "emphasize": false
+                },
+                {
+                  "label": "Emergencies",
+                  "number": "+253 21 45 30 15",
+                  "tel": "+25321453015",
+                  "emphasize": true
+                }
+              ]
+            },
+            {
+              "id": 591,
+              "type": "contacts",
+              "title": "Peltier Hospital",
+              "address": "Avenue Maréchal-Joffre, PO Box 123",
+              "rows": [
+                {
+                  "label": "Telephone",
+                  "number": "+253 21 35 27 12",
+                  "tel": "+25321352712",
+                  "emphasize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "slug": "transport",
+          "icon": "transport",
+          "title": "Transport",
+          "blocks": [
+            {
+              "id": 592,
+              "type": "paragraph",
+              "title": "Djibouti-Ambouli International Airport",
+              "text": "The airport is 7 km from the city centre (about a 10-minute drive). It has a currency exchange office, a Tourist Office information desk and a car rental counter. Taxis connect the airport to the city (allow about 1,500 DJF).",
+              "muted": false
+            },
+            {
+              "id": 593,
+              "type": "contacts",
+              "title": null,
+              "address": null,
+              "rows": [
+                {
+                  "label": "Telephone",
+                  "number": "+253 21 34 01 01",
+                  "tel": "+25321340101",
+                  "emphasize": false
+                }
+              ]
+            },
+            {
+              "id": 594,
+              "type": "contacts",
+              "title": "Car rental",
+              "address": null,
+              "rows": [
+                {
+                  "label": "Ets Marill",
+                  "number": "+253 21 32 94 00",
+                  "tel": "+25321329400",
+                  "emphasize": false
+                },
+                {
+                  "label": "Pyramid Car Rental",
+                  "number": "+253 21 35 82 03",
+                  "tel": "+25321358203",
+                  "emphasize": false
+                }
+              ]
+            },
+            {
+              "id": 595,
+              "type": "paragraph",
+              "title": "Public transport",
+              "text": "Many taxis run in town (27 June Square): allow about 600 DJF for a ride in the capital. Many buses serve the capital (about 40 DJF).",
+              "muted": false
+            },
+            {
+              "id": 596,
+              "type": "bullets",
+              "title": "To the regions",
+              "intro": null,
+              "items": [
+                "Tadjourah: departs from Arhiba, about 1,500 DJF",
+                "Dikhil: departs from Enguela roundabout, about 700 DJF",
+                "Ali Sabieh: departs from Avenue Nasser (2nd district), about 600 DJF",
+                "Obock: accessible only by sea"
+              ],
+              "note": null
+            },
+            {
+              "id": 597,
+              "type": "paragraph",
+              "title": null,
+              "text": "Dhows and fast boats serve the islands, Tadjourah and Obock from the Escale (Djibouti–Obock and Djibouti–Tadjourah shuttles: about 1,500 DJF). Bush taxis also serve the interior of the country.",
+              "muted": false
+            }
+          ]
+        }
+      ],
+      "updated_at": "2026-11-30T09:26:51Z"
+    }
+  }
+}

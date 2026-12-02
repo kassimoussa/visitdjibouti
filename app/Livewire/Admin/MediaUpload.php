@@ -21,7 +21,7 @@ class MediaUpload extends Component
     {
         try {
             $this->validate([
-                'file' => 'required|file|max:10240|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm',
+                'file' => 'required|file|max:262144|mimes:jpg,jpeg,png,gif,svg,pdf,doc,docx,xls,xlsx,mp4,webm', // 256MB max
             ]);
 
             if (! $this->file) {

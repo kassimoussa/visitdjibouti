@@ -1,0 +1,261 @@
+{
+  "success": true,
+  "locale": "fr",
+  "data": {
+    "country_presentation": {
+      "updated_at": "2026-12-02T14:29:28Z",
+      "card": {
+        "title": "Découvrir Djibouti",
+        "subtitle": "Présentation du pays",
+        "teaser": "Lacs salés, îles volcaniques, sites de plongée parmi les plus beaux du monde, entre mer Rouge et océan Indien.",
+        "photo": {
+          "id": 1,
+          "slug": "hero",
+          "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+          "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+          "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+          "author": "Clovis conchou",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+        }
+      },
+      "hero": {
+        "title": "République de Djibouti",
+        "subtitle": "Indépendante depuis le 27 juin 1977",
+        "photo": {
+          "id": 1,
+          "slug": "hero",
+          "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+          "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+          "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+          "author": "Clovis conchou",
+          "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+        }
+      },
+      "facts_title": "Djibouti en chiffres",
+      "facts": [
+        {
+          "slug": "area",
+          "icon": "area",
+          "label": "Superficie",
+          "value": "23 200 km²"
+        },
+        {
+          "slug": "coast",
+          "icon": "coast",
+          "label": "Côtes",
+          "value": "372 km"
+        },
+        {
+          "slug": "borders",
+          "icon": "borders",
+          "label": "Frontières terrestres",
+          "value": "520 km"
+        },
+        {
+          "slug": "regions",
+          "icon": "regions",
+          "label": "Régions",
+          "value": "5"
+        },
+        {
+          "slug": "highest",
+          "icon": "highest",
+          "label": "Point culminant (mont Moussa Ali)",
+          "value": "2 020 m"
+        },
+        {
+          "slug": "lowest",
+          "icon": "lowest",
+          "label": "Point le plus bas (lac Assal)",
+          "value": "−153 m"
+        }
+      ],
+      "sections": [
+        {
+          "slug": "geography",
+          "icon": "geography",
+          "title": "Géographie et position stratégique",
+          "body": "Indépendante depuis le 27 juin 1977, la République de Djibouti couvre une superficie de 23 200 km² et possède 520 km de frontières terrestres partagées avec l’Érythrée, l’Éthiopie et la Somalie ainsi que 372 km de côtes le long du détroit de Bab El Mandeb, du golfe de Tadjourah et du golfe d’Aden, entre les 11°00′ et 12°41′ parallèles de latitude Nord et le 41°45′ et 43°15′ de longitude Est.\n\nSituée dans la Corne de l’Afrique, à la jonction de la mer Rouge et de l’océan Indien, la République de Djibouti bénéficie d’une position géographique stratégique sur l’une des principales routes maritimes du monde. Elle constitue le débouché naturel des pays enclavés de la région.",
+          "photos": []
+        },
+        {
+          "slug": "administrative-organization",
+          "icon": "admin",
+          "title": "Organisation administrative",
+          "body": "Le pays est divisé en cinq régions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). La ville de Djibouti, qui concentre la presque totalité de la vie économique et commerciale, bénéficie d’un statut particulier. Elle est découpée en trois communes (Ras Dika, Boulaos et Balbala) et accueille à elle seule un peu plus de 65% de la population totale du pays.",
+          "photos": []
+        },
+        {
+          "slug": "relief",
+          "icon": "relief",
+          "title": "Relief",
+          "body": "Le territoire s’organise autour de l’échancrure du golfe de Tadjourah, large de 45 kilomètres. Le relief est fort accidenté et l’altitude varie de 2020 mètres au mont Moussa Ali à –153 mètres dans la cuvette du lac Assal.",
+          "photos": [
+            {
+              "id": 2,
+              "slug": "relief",
+              "url": "http://127.0.0.1:8766/storage/media/images/goda-mountains-national-park-of-foret-du-day-cropped_1796221748_wfkk95.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w1200.webp",
+              "author": "Singlab",
+              "license": "CC BY-SA 3.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_(cropped).jpg"
+            }
+          ]
+        },
+        {
+          "slug": "lakes-and-islands",
+          "icon": "water",
+          "title": "Lacs et îles",
+          "body": "Les cours d’eau sont intégralement constitués d’oueds drainés vers la mer ou vers les plaines de l’ouest. Les seuls milieux aquatiques permanents sont les lacs Abbé et Assal, ce dernier étant une véritable saumure avec 370 g de sel par litre d’eau. Le milieu insulaire est représenté par les îles madréporiques de Moucha et Maskali au large de Djibouti-ville et l’archipel volcanique des Sept-Frères dans le détroit de Bab-El-Mandeb.",
+          "photos": [
+            {
+              "id": 3,
+              "slug": "lake-assal",
+              "url": "http://127.0.0.1:8766/storage/media/images/lake-assal-1-djibouti_1796221752_40arxz.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w1200.webp",
+              "author": "Fishercd",
+              "license": "Domaine public",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Assal_1-Djibouti.jpg"
+            },
+            {
+              "id": 4,
+              "slug": "lake-abbe",
+              "url": "http://127.0.0.1:8766/storage/media/images/lac-abbe-01_1796221755_su6e3f.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w1200.webp",
+              "author": "Rolf Cosar",
+              "license": "CC BY 3.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-01.JPG"
+            }
+          ]
+        },
+        {
+          "slug": "climate",
+          "icon": "climate",
+          "title": "Climat",
+          "body": "Le climat est de type tropical aride avec deux saisons bien distinctes. D’octobre à avril, c’est la saison fraîche avec des vents d’est humides et des températures comparables à celles d’un été méditerranéen. De juin à août, c’est la saison chaude avec des températures élevées et des vents d’ouest secs et brûlants. Les mois de mai et septembre sont des mois de transition pendant lesquels s’opèrent les renversements des vents qui provoquent des calmes plats augmentant ainsi l’humidité.\n\nLe régime des pluies est très irrégulier et les hauteurs annuelles de précipitations varient énormément d’une année à l’autre.",
+          "photos": [
+            {
+              "id": 5,
+              "slug": "desert",
+              "url": "http://127.0.0.1:8766/storage/media/images/desert-djibouti_1796221759_rngg1k.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w1200.webp",
+              "author": "Clovis conchou",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert,_Djibouti.jpg"
+            }
+          ]
+        },
+        {
+          "slug": "coast-and-biodiversity",
+          "icon": "coast",
+          "title": "Littoral et biodiversité",
+          "body": "Le littoral djiboutien est intact et les réserves halieutiques sont relativement bien conservées. Les spécialistes de la plongée sous-marine et de la vie sous les mers, depuis le Commandant Cousteau, considèrent certains sites comme de véritables jardins botaniques. Les Sept Frères sont probablement l’un des plus beaux sites de plongée sous-marine du monde. Par ailleurs, cet archipel constitué d’îles volcaniques arides représente un couloir de migration pour de nombreux oiseaux en provenance des régions boréales européennes et asiatiques. L’autre archipel, celui des îles Moucha et Maskali, possède plusieurs forêts de mangrove et des plages de sables fins.",
+          "photos": [
+            {
+              "id": 6,
+              "slug": "maskali",
+              "url": "http://127.0.0.1:8766/storage/media/images/ile-maskali-djibouti_1796221763_pbb2jm.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w1200.webp",
+              "author": "Clovis conchou",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_maskali,_Djibouti.jpg"
+            },
+            {
+              "id": 7,
+              "slug": "moucha",
+              "url": "http://127.0.0.1:8766/storage/media/images/superbe-plage-de-lile-moucha-baignee-par-une-mer-emeraude-a-djibouti_1796221767_yaewlr.jpg",
+              "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w400.webp",
+              "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w1200.webp",
+              "author": "Anai171",
+              "license": "CC BY-SA 4.0",
+              "source_url": "https://commons.wikimedia.org/wiki/File:Superbe_plage_de_l%27%C3%AEle_Moucha,_baign%C3%A9e_par_une_mer_%C3%A9meraude,_%C3%A0_Djibouti.jpg"
+            }
+          ]
+        }
+      ],
+      "credits": {
+        "title": "Crédits photos",
+        "source": "Photos : Wikimedia Commons",
+        "items": [
+          {
+            "id": 1,
+            "slug": "hero",
+            "url": "http://127.0.0.1:8766/storage/media/images/observatoire-djibouti_1796221744_y1ybpj.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/1_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+          },
+          {
+            "id": 2,
+            "slug": "relief",
+            "url": "http://127.0.0.1:8766/storage/media/images/goda-mountains-national-park-of-foret-du-day-cropped_1796221748_wfkk95.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/2_w1200.webp",
+            "author": "Singlab",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_(cropped).jpg"
+          },
+          {
+            "id": 3,
+            "slug": "lake-assal",
+            "url": "http://127.0.0.1:8766/storage/media/images/lake-assal-1-djibouti_1796221752_40arxz.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/3_w1200.webp",
+            "author": "Fishercd",
+            "license": "Domaine public",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Assal_1-Djibouti.jpg"
+          },
+          {
+            "id": 4,
+            "slug": "lake-abbe",
+            "url": "http://127.0.0.1:8766/storage/media/images/lac-abbe-01_1796221755_su6e3f.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/4_w1200.webp",
+            "author": "Rolf Cosar",
+            "license": "CC BY 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-01.JPG"
+          },
+          {
+            "id": 5,
+            "slug": "desert",
+            "url": "http://127.0.0.1:8766/storage/media/images/desert-djibouti_1796221759_rngg1k.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/5_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert,_Djibouti.jpg"
+          },
+          {
+            "id": 6,
+            "slug": "maskali",
+            "url": "http://127.0.0.1:8766/storage/media/images/ile-maskali-djibouti_1796221763_pbb2jm.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/6_w1200.webp",
+            "author": "Clovis conchou",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_maskali,_Djibouti.jpg"
+          },
+          {
+            "id": 7,
+            "slug": "moucha",
+            "url": "http://127.0.0.1:8766/storage/media/images/superbe-plage-de-lile-moucha-baignee-par-une-mer-emeraude-a-djibouti_1796221767_yaewlr.jpg",
+            "thumbnail_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w400.webp",
+            "medium_url": "http://127.0.0.1:8766/storage/media/images/variants/7_w1200.webp",
+            "author": "Anai171",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Superbe_plage_de_l%27%C3%AEle_Moucha,_baign%C3%A9e_par_une_mer_%C3%A9meraude,_%C3%A0_Djibouti.jpg"
+          }
+        ]
+      }
+    }
+  }
+}
