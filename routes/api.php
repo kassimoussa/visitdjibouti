@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AppSettingController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ContentController;
+use App\Http\Controllers\Api\CountryPresentationController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\EmbassyController;
 use App\Http\Controllers\Api\EventController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Api\ExternalLinkController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\OrganizationController;
 use App\Http\Controllers\Api\PoiController;
+use App\Http\Controllers\Api\PracticalInfoController;
 use App\Http\Controllers\Api\RegionController;
 use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\SocialAuthController;
@@ -84,6 +86,12 @@ Route::prefix('events')->group(function () {
 
 // Routes publiques pour les informations de l'organisme
 Route::get('/organization', [OrganizationController::class, 'getInfo']);
+
+// Routes publiques pour les infos pratiques (visa, numéros utiles, santé, transports…)
+Route::get('/practical-info', [PracticalInfoController::class, 'index']);
+
+// Routes publiques pour la présentation du pays (carte d'accueil + page dédiée)
+Route::get('/country-presentation', [CountryPresentationController::class, 'index']);
 
 // Routes publiques pour les liens externes
 Route::prefix('external-links')->group(function () {

@@ -53,4 +53,12 @@ return [
         'redirect' => env('APP_URL').'/api/auth/facebook/callback',
     ],
 
+    // Téléchargement des photos Wikimedia Commons (country-presentation:import).
+    // Wikimedia exige un User-Agent descriptif ; par défaut : nom de l'app + APP_URL + MAIL_FROM_ADDRESS.
+    'wikimedia' => [
+        'user_agent' => env('WIKIMEDIA_USER_AGENT'),
+        // Pause (secondes) entre deux téléchargements : au-delà de ~10 requêtes rapprochées, Wikimedia répond 429
+        'download_delay' => (int) env('WIKIMEDIA_DOWNLOAD_DELAY', 2),
+    ],
+
 ];

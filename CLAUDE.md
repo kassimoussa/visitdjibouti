@@ -192,8 +192,10 @@ The mobile API is fully implemented with comprehensive endpoints:
 - `POST /api/favorites/events/{event}` - Add/Remove Event to/from favorites (toggle)
 - `DELETE /api/favorites/events/{event}` - Remove Event from favorites
 
-#### Organization & Links (4 endpoints)
+#### Organization & Links (6 endpoints)
 - `GET /api/organization` - Tourism organization information
+- `GET /api/practical-info` - "Infos pratiques" screen (settings, emergency numbers, sections & blocks), localized, admin in Settings › Infos pratiques
+- `GET /api/country-presentation` - "Présentation du pays" screen (home card, hero, key facts, sections, photo credits), localized, photos in the media library, admin in Settings › Présentation du pays (`docs/country-presentation.md`)
 - `GET /api/external-links` - External useful links
 - `GET /api/external-links/{id}` - Link details
 - `GET /api/embassies` - Embassy listings with advanced features

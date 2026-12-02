@@ -626,6 +626,8 @@ curl -X POST "http://djvi.test:8080/api/auth/reset-password" \
 | `/api/content/geolocated` | GET | Non | Contenu avec coordonnées GPS + recherche à proximité |
 | `/api/auth/forgot-password` | POST | Non | Demande de réinitialisation de mot de passe |
 | `/api/auth/reset-password` | POST | Non | Réinitialisation du mot de passe avec token |
+| `/api/practical-info` | GET | Non | Écran « Infos pratiques » localisé (voir `MOBILE_API_INTEGRATION.md`, § Infos pratiques) |
+| `/api/country-presentation` | GET | Non | Écran « Présentation du pays » localisé, photos hébergées + crédits (voir `MOBILE_API_INTEGRATION.md`, § Présentation du pays) |
 
 ---
 

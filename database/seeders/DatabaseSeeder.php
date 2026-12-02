@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
             AppUserSeeder::class,
             EmbassySeeder::class,
             TourOperatorSeeder::class,
+            PracticalInfoSeeder::class,
+            CountryPresentationSeeder::class,
         ]);
     }
 }

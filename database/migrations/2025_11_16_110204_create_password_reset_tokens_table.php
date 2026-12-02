@@ -11,6 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Déjà créée par 0001_01_01_000000_create_base_laravel_tables : sans cette garde,
+        // migrate:fresh (et RefreshDatabase dans les tests) échoue sur une base vierge.
+        if (Schema::hasTable('password_reset_tokens')) {
+            return;
+        }
+
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->index();
             $table->string('token');

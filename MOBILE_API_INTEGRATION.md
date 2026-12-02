@@ -878,6 +878,138 @@ Authorization: Bearer {token}
 
 ---
 
+### 5. Infos pratiques
+
+**Endpoint:** `GET /practical-info`
+
+Contenu complet de l'écran « Infos pratiques » (intro, numéros d'urgence, sections visa / argent / sur place / climat / santé / transports, avertissement), géré depuis l'administration (Paramètres › Infos pratiques).
+
+**Authentification :** aucune (route publique, comme `/organization`). Un header `Authorization: Bearer …` éventuel est ignoré.
+
+**Headers :** `Accept-Language: fr | en | ar` (les variantes `en-US`, `ar-DJ`, `en,fr;q=0.8`… sont acceptées). Toute autre valeur, ou l'absence du header → `fr`. La langue réellement servie est renvoyée dans `locale`.
+
+**Réponse 200 :**
+```json
+{
+  "success": true,
+  "locale": "fr",
+  "data": {
+    "practical_info": {
+      "intro": "L’essentiel à savoir avant et pendant votre séjour à Djibouti.",
+      "disclaimer": "Informations issues du guide de l’Agence Nationale du Tourisme…",
+      "emergency_numbers": [
+        { "id": 1, "label": "Police secours", "number": "17", "tel": "17", "emphasize": true },
+        { "id": 3, "label": "Commissariat central", "number": "35 38 91", "tel": null, "emphasize": false }
+      ],
+      "sections": [
+        {
+          "id": 1, "slug": "visa", "icon": "visa", "title": "Visa et formalités d’entrée",
+          "blocks": [
+            { "id": 1, "type": "paragraph", "title": null, "text": "…", "muted": false },
+            { "id": 2, "type": "link", "label": "Portail officiel e-visa", "url": "https://evisa.gouv.dj" },
+            { "id": 3, "type": "bullets", "title": null, "intro": "…", "items": ["…", "…"], "note": null },
+            { "id": 4, "type": "contacts", "title": "Hôpital Peltier", "address": "…",
+              "rows": [ { "label": "Téléphone", "number": "+253 21 35 27 12", "tel": "+25321352712", "emphasize": false } ] }
+          ]
+        }
+      ],
+      "updated_at": "2026-11-30T10:00:00Z"
+    }
+  }
+}
+```
+
+**Garanties du contrat :**
+- Chaque bloc contient **toutes** les clés de son type (valeur `null` ou `[]` si absente) :
+
+  | `type` | Clés |
+  |--------|------|
+  | `paragraph` | `id`, `type`, `title?`, `text`, `muted` (bool) |
+  | `bullets` | `id`, `type`, `title?`, `intro?`, `items` (string[]), `note?` |
+  | `contacts` | `id`, `type`, `title?`, `address?`, `rows` ({`label`, `number`, `tel?`, `emphasize`}[]) |
+  | `link` | `id`, `type`, `label`, `url` (https) |
+
+  `?` = peut valoir `null`. Ignorer côté client tout `type` inconnu (évolutions futures).
+- Textes déjà localisés, avec repli champ par champ sur le français : `intro`, `disclaimer`, `label`, `title` de section, `text`, `items[]` ne sont jamais `null`.
+- `text` est du texte brut : paragraphes séparés par `\n\n`. Espaces insécables (U+00A0, ex. avant « : » et « ? ») conservés tels quels.
+- `tel` : valeur composable (`17`, `+25321453023`) ou `null` = afficher le numéro sans le rendre cliquable.
+- `icon` ∈ `visa`, `money`, `on_site`, `climate`, `health`, `transport`, `info`.
+- Seuls les éléments actifs sont renvoyés, déjà triés.
+- `updated_at` (UTC, ISO 8601) = date de dernière modification de l'ensemble du contenu (y compris suppressions) : comparez-le à la valeur en cache pour décider de rafraîchir l'écran. `null` si aucun contenu. Pas d'`ETag`/`304` (aucun autre endpoint ne le fait).
+- Cache serveur d'1 h par langue, invalidé à chaque modification depuis l'administration.
+
+**Exemple :**
+```bash
+curl -H "Accept: application/json" -H "Accept-Language: en" https://<domaine>/api/practical-info
+```
+
+---
+
+### 6. Présentation du pays
+
+**Endpoint:** `GET /country-presentation`
+
+Contenu de l'écran « Présentation du pays » : carte sur l'accueil (`card`) et page dédiée (`hero`, chiffres clés, sections, crédits photos). Géré dans l'administration (Paramètres › Présentation du pays). Photos hébergées sur notre serveur (médiathèque) : ne plus charger Wikimedia Commons depuis l'app.
+
+**Authentification :** aucune (route publique). Le jeton anonyme envoyé par l'app est accepté et ignoré.
+
+**Headers :** `Accept-Language: fr | en | ar` (`en-US`, `ar-DJ`… acceptés). Toute autre valeur, ou l'absence du header → `fr`. La langue servie est renvoyée dans `locale`.
+
+**Réponse 200** (en-tête `Cache-Control: public, max-age=3600`) :
+```json
+{
+  "success": true,
+  "locale": "fr",
+  "data": {
+    "country_presentation": {
+      "updated_at": "2026-12-02T14:18:52Z",
+      "card": {
+        "title": "Découvrir Djibouti",
+        "subtitle": "Présentation du pays",
+        "teaser": "Lacs salés, îles volcaniques, sites de plongée…",
+        "photo": {
+          "id": 1, "slug": "hero",
+          "url": "https://<domaine>/storage/media/images/observatoire-djibouti_….jpg",
+          "thumbnail_url": "https://<domaine>/storage/media/images/variants/12_w400.webp",
+          "medium_url": "https://<domaine>/storage/media/images/variants/12_w1200.webp",
+          "author": "Clovis conchou", "license": "CC BY-SA 4.0",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg"
+        }
+      },
+      "hero": { "title": "République de Djibouti", "subtitle": "Indépendante depuis le 27 juin 1977", "photo": { "…": "même forme" } },
+      "facts_title": "Djibouti en chiffres",
+      "facts": [ { "slug": "area", "icon": "area", "label": "Superficie", "value": "23 200 km²" } ],
+      "sections": [
+        { "slug": "lakes-and-islands", "icon": "water", "title": "Lacs et îles", "body": "…", "photos": [ { "…": "photo" }, { "…": "photo" } ] }
+      ],
+      "credits": { "title": "Crédits photos", "source": "Photos : Wikimedia Commons", "items": [ { "…": "photo" } ] }
+    }
+  }
+}
+```
+
+**Garanties du contrat :**
+- Textes déjà traduits, repli champ par champ sur le français. Jamais `null` : `card.*`, `hero.*`, `facts_title`, `facts[].label/value`, `sections[].title/body`, `credits.title`. `credits.source` peut être `null`.
+- `card.photo` et `hero.photo` toujours présents (sinon 404). `sections[].photos` : 0 à 2 photos, éventuellement `[]`.
+- Photo : toujours `id`, `slug`, `url` (original), `thumbnail_url` (~400 px WebP), `medium_url` (~1 200 px WebP), `author`, `license`, `source_url`, URL absolues. Tant qu'une variante n'existe pas, `thumbnail_url`/`medium_url` valent `url`. Afficher auteur et licence avec la photo (CC BY / CC BY-SA). `license` est un texte non traduit (« CC BY-SA 4.0 », « Domaine public »…).
+- `credits.items` : chaque photo affichée une seule fois, dans l'ordre carte → en-tête → sections.
+- `facts`, `sections` et les photos d'une section sont triés ; seuls les éléments actifs sont renvoyés.
+- `icon` des chiffres : `area`, `coast`, `borders`, `regions`, `highest`, `lowest`. Des sections : `geography`, `admin`, `relief`, `water`, `climate`, `coast`, `info`. Clé inconnue → icône `info`.
+- `updated_at` (UTC) : date de dernière modification de l'ensemble (suppressions comprises). Pas d'`ETag` (comme `/practical-info`).
+- Cache serveur d'1 h par langue, invalidé à chaque modification dans l'administration.
+
+**Réponse 404** (rien de configuré, ou photo de carte / d'en-tête sans fichier) :
+```json
+{ "success": false, "message": "Country presentation not configured" }
+```
+
+**Exemple :**
+```bash
+curl -H "Accept: application/json" -H "Accept-Language: en" https://<domaine>/api/country-presentation
+```
+
+---
+
 ## ⚠️ Codes d'Erreur
 
 ### Codes HTTP

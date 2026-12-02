@@ -42,6 +42,32 @@
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" 
+                    id="practical-info-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#practical-info-content" 
+                    type="button" 
+                    role="tab"
+                    aria-controls="practical-info-content" 
+                    aria-selected="false">
+                <i class="fas fa-info-circle me-2"></i>
+                Infos pratiques
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" 
+                    id="country-presentation-tab" 
+                    data-bs-toggle="tab" 
+                    data-bs-target="#country-presentation-content" 
+                    type="button" 
+                    role="tab"
+                    aria-controls="country-presentation-content" 
+                    aria-selected="false">
+                <i class="fas fa-globe-africa me-2"></i>
+                Présentation du pays
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" 
                     id="general-tab" 
                     data-bs-toggle="tab" 
                     data-bs-target="#general-content" 
@@ -123,6 +149,22 @@
              role="tabpanel" 
              aria-labelledby="embassies-tab">
             <livewire:admin.embassy-manager />
+        </div>
+
+        <!-- Onglet Infos pratiques (écran « Infos pratiques » de l'app mobile) -->
+        <div class="tab-pane fade" 
+             id="practical-info-content" 
+             role="tabpanel" 
+             aria-labelledby="practical-info-tab">
+            <livewire:admin.practical-info-manager />
+        </div>
+
+        <!-- Onglet Présentation du pays (écran « Présentation du pays » de l'app mobile) -->
+        <div class="tab-pane fade" 
+             id="country-presentation-content" 
+             role="tabpanel" 
+             aria-labelledby="country-presentation-tab">
+            <livewire:admin.country-presentation-manager />
         </div>
 
         <!-- Onglet Général -->
